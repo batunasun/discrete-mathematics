@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d14af16a35f3cdaa8d6ce3ac0d3af3ea.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-657de00f70d89a0950c4405ab51d2872.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d14af16a35f3cdaa8d6ce3ac0d3af3ea.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -624,7 +624,7 @@ window.Quarto = {
    
   <ul>
   <li><a href="#эйлерийн-циклийг-хэрхэн-олох-вэ" id="toc-эйлерийн-циклийг-хэрхэн-олох-вэ" class="nav-link active" data-scroll-target="#эйлерийн-циклийг-хэрхэн-олох-вэ">Эйлерийн циклийг хэрхэн олох вэ?</a></li>
-  <li><a href="#р-зүйлийн-дасгалууд" id="toc-р-зүйлийн-дасгалууд" class="nav-link" data-scroll-target="#р-зүйлийн-дасгалууд">9.2-р зүйлийн дасгалууд</a></li>
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд">9.2-дасгалууд</a></li>
   </ul>
 </nav>
     </div>
@@ -652,7 +652,7 @@ window.Quarto = {
 
 
 <p>Энэ хэсгийн оргил үр дүн бол Кёнигсбергийн гүүрний бодлогыг (8.1-р хэсгийн Жишээ 8.1) шийдвэрлэхэд Эйлерийн ашигласан гайхалтай теорем юм. Графын онолын үүднээс авч үзвэл энэ нь граф дахь <strong>жим</strong> (trail)-ийн судалгаан дээр төвлөрнө.</p>
-<p>Тодорхойлолт 8.4-өөс харахад <strong>жим</strong> гэдэг нь давтагдсан ирмэггүй алхалт бөгөөд тухайлбал ирмэгүүдийн жагсаалтыг агуулдаг гэдгийг эргэн саная. Энэ хэсэгт тэмдэглэгээг хялбарчлахын тулд бид жимийг зөвхөн түүний ирмэгүүдээр нь тодорхойлно. Энэ жагсаалт дахь ирмэгүүд болон тэдгээрийн төгсгөлийн оройнуудыг тухайн жимд <strong>хамрагдсан</strong> (covered) гэж үзнэ. Мөн жим болон цикл (circuit) нь оройнуудыг давтан дайрч болдгийг санаарай. Мэдээж <strong>цикл</strong> нь нэг ижил оройгоос эхэлж, тэр оройдоо төгсөх ёстой.</p>
+<p>Тодорхойлолт 8.4-өөс харахад <strong>жим</strong> гэдэг нь давтагдсан ирмэггүй алхалт бөгөөд, ирмэгүүдийн жагсаалтыг агуулдаг гэдгийг эргэн саная. Энэ хэсэгт тэмдэглэгээг хялбарчлахын тулд бид жимийг зөвхөн түүний ирмэгүүдээр нь тодорхойлно. Энэ жагсаалт дахь ирмэгүүд болон тэдгээрийн төгсгөлийн оройнуудыг тухайн жимд <strong>хамрагдсан</strong> (covered) гэж үзнэ. Мөн жим болон цикл (circuit) нь оройнуудыг давтан дайрч болдгийг санаарай. Мэдээж <strong>цикл</strong> нь нэг ижил оройгоос эхэлж, тэр оройдоо төгсөх ёстой.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -678,29 +678,11 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>(а)</strong> Зураг дээрх графт Эйлерийн циклийн ирмэгүүдийг дараалуулан дугаарласан байна:</p>
-<div id="fig-ex-9-5a" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex-9-5a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ch09/ex-9-5a.png" class="img-fluid figure-img" style="width:32.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-9-5a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;1: Эйлерийн циклтэй граф
-</figcaption>
-</figure>
-</div>
+<p><img src="images/ch09/ex-9-5a.png" class="img-fluid"></p>
 <p><strong>(б)</strong> Зураг дээрх графт Эйлерийн цикл биш боловч Эйлерийн жим болох замын ирмэгүүдийг дараалуулан дугаарласан байна:</p>
-<div id="fig-ex-9-5b" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex-9-5b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ch09/ex-9-5b.png" class="img-fluid figure-img" style="width:32.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-9-5b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;2: Эйлерийн жимтэй граф
-</figcaption>
-</figure>
-</div>
+<p><img src="images/ch09/ex-9-5b.png" class="img-fluid"></p>
 <p><strong>(в)</strong> Зүүн талын зураг дээрх граф нь баруун талд харуулсан Кёнигсбергийн долоон гүүрийг тусгасан бөгөөд Эйлерийн жим ч үгүй, Эйлерийн цикл ч үгүй. 8.1-р хэсгийн Дасгал 49-д үүнийг бүрэн шавхах аргаар батлахыг санал болгосон билээ.</p>
-<p><img src="images/ch09/ex-9-5c.png" id="fig-ex-9-5c" class="img-fluid" style="width:65.0%" alt="Кёнигсбергийн долоон гүүр ба түүний граф"> <span class="math inline">\(\blacksquare\)</span></p>
+<p><img src="images/ch09/ex-9-5c.png" class="img-fluid"> <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 </div>
 <p>Кёнигсбергийн гүүрний бодлогод өгсөн Эйлерийн шийдэл нь дараах ерөнхий үр дүнгээс мөрдөн гардаг.</p>
@@ -731,28 +713,10 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<div id="fig-ex-9-6a" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex-9-6a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ch09/ex-9-6a.png" class="img-fluid figure-img" style="width:22.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-9-6a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;3: G граф
-</figcaption>
-</figure>
-</div>
+<p><img src="images/ch09/ex-9-6a.png" class="img-fluid"></p>
 <p>Зураг дээрх <span class="math inline">\(G\)</span> граф нь холбоост бөгөөд орой бүр нь тэгш зэрэгтэй тул Эйлерийн теорем <span class="math inline">\(G\)</span>-д Эйлерийн цикл оршино гэдгийг батална. Үнэндээ Эйлерийн циклийг дараах байдлаар олж болно.</p>
 <p>Ямар нэгэн оройгоос, тухайлбал <span class="math inline">\(v_0\)</span>-ээс эхлэн мухардалд ортлоо жим даган алхъя. Жишээлбэл: <span class="math display">\[a, b, c, d, e, f, g, h\]</span> жим нь <span class="math inline">\(v_0\)</span> дээр буцаж төгсдөг <span class="math inline">\(C\)</span> цикл юм. <span class="math inline">\(v_0\)</span>-тэй инцидент <span class="math inline">\(C\)</span>-ийн гаднах өөр ирмэг байхгүй тул үүнийг илүү урт жим болгон сунгах боломжгүй. <span class="math inline">\(C\)</span>-ийн ирмэгүүдийг болон үүний үр дүнд үүсэх тусгаарлагдсан оройнуудыг устгавал дараах <span class="math inline">\(H\)</span> граф үлдэнэ:</p>
-<div id="fig-ex-9-6b" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex-9-6b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ch09/ex-9-6b.png" class="img-fluid figure-img" style="width:22.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-9-6b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;4: Үлдсэн H граф
-</figcaption>
-</figure>
-</div>
+<p><img src="images/ch09/ex-9-6b.png" class="img-fluid"></p>
 <p>Үүнийг харгалзан <span class="math inline">\(v_1\)</span> ба <span class="math inline">\(v_2\)</span>-оос эхэлдэг <span class="math inline">\(i, j, k\)</span> болон <span class="math inline">\(l, m, n\)</span> гэсэн циклүүдэд задалж болно. <span class="math inline">\(H\)</span>-ийн циклүүдийг <span class="math inline">\(G\)</span>-ийн <span class="math inline">\(C\)</span> цикл дотор хавчуулан оруулснаар <span class="math inline">\(G\)</span>-ийн Эйлерийн циклийг гарган авна. Эхлээд <span class="math inline">\(C\)</span>-ийн дагуу <span class="math inline">\(v_0\)</span>-ээс <span class="math inline">\(v_1\)</span> хүрнэ. Дараа нь <span class="math inline">\(v_1\)</span> дээр буцаж ирдэг <span class="math inline">\(i, j, k\)</span> циклийг дагана. Дараа нь <span class="math inline">\(C\)</span>-ийн дагуу <span class="math inline">\(v_1\)</span>-ээс <span class="math inline">\(v_2\)</span> хүрнэ. Тэгээд <span class="math inline">\(v_2\)</span> дээр буцаж ирдэг <span class="math inline">\(l, m, n\)</span> циклийг дагана. Эцэст нь <span class="math inline">\(C\)</span>-ийн дагуу <span class="math inline">\(v_2\)</span>-оос <span class="math inline">\(v_0\)</span> руу буцна. Ингэж үүсэх <span class="math display">\[a, i, j, k, b, c, d, e, f, l, m, n, g, h\]</span> цикл нь <span class="math inline">\(G\)</span>-ийн Эйлерийн цикл болно. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 </div>
@@ -778,39 +742,12 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p>Зам тээврийн газар цасан шуурга болохоос өмнө цас цэвэрлэгч машинуудынхаа маршрутыг урьдчилан төлөвлөдөг. Зураг дээрх хороолол нь өнгөрсөн өвлөөс хойш шинээр баригдсан тул түүнд зориулж үр ашигтай цас цэвэрлэх маршрут зохиох шаардлагатай болжээ.</p>
-<div id="fig-ex-9-7a" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex-9-7a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ch09/ex-9-7a.png" class="img-fluid figure-img" style="width:30.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-9-7a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;5: Шинэ хорооллын гудамжны зураг
-</figcaption>
-</figure>
-</div>
+<p><img src="images/ch09/ex-9-7a.png" class="img-fluid"></p>
 <p>Гудамж бүр хоёр чигийн хөдөлгөөнтэй бөгөөд гудамжны тал тус бүрийг цас цэвэрлэгчээр нэг удаа явж цэвэрлэх шаардлагатай. Мөн гудамжны нэг талын замын гадаргууг цэвэрлэхэд нэг удаа явах нь хангалттай. Үр ашигтай байхын тулд цас цэвэрлэгч хороололд ормогцоо аль хэдийн цэвэрлэсэн замын хэсгээр хоёр дахь удаагаа явах ёсгүй. Бүх замын гадаргууг цэвэрлэх хамгийн үр ашигтай маршрутыг ол.</p>
 <p><strong>Бодолт.</strong> Дараах зургийн зүүн талд байгаа граф нь манай хорооллын жам ёсны загвар мэт санагдаж болох ч бидэнд яг баруун талд байгаа давхар ирмэгтэй граф хэрэгтэй.</p>
-<div id="fig-ex-9-7b" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex-9-7b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ch09/ex-9-7b.png" class="img-fluid figure-img" style="width:65.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-9-7b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;6: Хорооллын энгийн граф ба давхар ирмэгтэй граф
-</figcaption>
-</figure>
-</div>
+<p><img src="images/ch09/ex-9-7b.png" class="img-fluid"></p>
 <p>Давхар ирмэгүүд нь замын хоёр талыг цэвэрлэх шаардлагыг илэрхийлнэ. Улмаар хорооллын хамгийн үр ашигтай цас цэвэрлэгчийн маршрут нь баруун талын граф дахь Эйлерийн циклтэй харгалзана. Үнэндээ энэ граф дахь давхар ирмэгүүд нь бүх оройг тэгш зэрэгтэй болгож байгаа тул Эйлерийн теорем биелнэ. Энэ граф дээр бид Эйлерийн циклийг олж, түүнийг хорооллоор явах тодорхой маршрут руу буцаан шилжүүлнэ:</p>
-<div id="fig-ex-9-7c" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex-9-7c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ch09/ex-9-7c.png" class="img-fluid figure-img" style="width:75.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-9-7c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;7: Дугаарлагдсан Эйлерийн цикл ба хорооллын маршрут
-</figcaption>
-</figure>
-</div>
+<p><img src="images/ch09/ex-9-7c.png" class="img-fluid"></p>
 <p>Энэ тохиолдолд бидний олсон маршрут нь цас цэвэрлэгчийг үргэлж замын зөв талаар явуулж чадахгүй байгаа сул талтай. Гэсэн хэдий ч шинжилгээндээ багахан засвар хийснээр замын хөдөлгөөний дүрэмд нийцсэн маршрутыг бид үргэлж олж чадна. Ийм засварыг дасгалд үлдээсэн бөгөөд үүнийг Теорем 9.8 дээр үндэслэн хийж болно. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 </div>
@@ -833,19 +770,10 @@ window.Quarto = {
 <p>Теорем 9.8-ын баталгааг дасгалд үлдээв.</p>
 <hr>
 </section>
-<section id="р-зүйлийн-дасгалууд" class="level2">
-<h2 class="anchored" data-anchor-id="р-зүйлийн-дасгалууд">9.2-р зүйлийн дасгалууд</h2>
+<section id="дасгалууд" class="level2">
+<h2 class="anchored" data-anchor-id="дасгалууд">9.2-дасгалууд</h2>
 <p><em>Дараагийн дасгалууд нь доорх зураг дээрх графуудад хамаарна.</em></p>
-<div id="fig-ex-9-2-1-8" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex-9-2-1-8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ch09/ex-9-2-1-8.png" class="img-fluid figure-img" style="width:70.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-9-2-1-8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;8: Дасгал 1–8-ын графууд (a)–(h)
-</figcaption>
-</figure>
-</div>
+<p><img src="images/ch09/ex-9-2-1-8.png" class="img-fluid"></p>
 <p><em>1-ээс 10 хүртэлх дасгалуудад заасан граф нь Эйлерийн циклтэй, Эйлерийн жимтэй, эсвэл аль нь ч үгүй болохыг тодорхойл. Хэрэв тийм бол түүнийг зааж бич. Үгүй бол яагаад гэдгийг үндэслэ.</em></p>
 <ol type="1">
 <li><p>Граф (a). <span class="math inline">\(\qquad\)</span> 2. Граф (b).</p></li>
@@ -854,52 +782,16 @@ window.Quarto = {
 <li><p>Граф (g). <span class="math inline">\(\qquad\)</span> 8. Граф (h).</p></li>
 <li><p>Октаэдрийн граф. <span class="math inline">\(\qquad\)</span> 10. Додекаэдрийн граф.</p></li>
 <li><p>Нотр-Дамын сүм нь доорх зурагт харуулсан Парисын хэсгийн Сите арал (<em>Ile de la Cité</em>) дээр байрладаг.</p>
-<div id="fig-ex-9-2-11" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex-9-2-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ch09/ex-9-2-11.png" class="img-fluid figure-img" style="width:45.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-9-2-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;9: Парисын гүүрнүүд
-</figcaption>
-</figure>
-</div>
+<p><img src="images/ch09/ex-9-2-11.png" class="img-fluid"></p>
 <p>Олон гүүртэй энэ хэсэг нь гүүр бүрийг гатлахыг хүссэн жуулчдын сонирхлыг татаж магадгүй юм. Парисын энэ хэсэгт Эйлерийн цикл, Эйлерийн жим байгаа эсэх, эсвэл аль нь ч байхгүй эсэхийг тодорхойл.</p></li>
 <li><p>Зураг дээр Тибр мөрөн урсан өнгөрдөг Ром хотын нэгэн хэсгийг харуулжээ.</p>
-<div id="fig-ex-9-2-12" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex-9-2-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ch09/ex-9-2-12.png" class="img-fluid figure-img" style="width:60.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-9-2-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;10: Ромын Тибр мөрний гүүрнүүд
-</figcaption>
-</figure>
-</div>
+<p><img src="images/ch09/ex-9-2-12.png" class="img-fluid"></p>
 <p>Гүүрнүүдийг нь сонирхож буй жуулчны хувьд Ромын энэ хэсэгт Эйлерийн цикл, Эйлерийн жим байгаа эсэх, эсвэл аль нь ч байхгүй эсэхийг тодорхойл.</p></li>
 <li><p>Гудамж цэвэрлэгч машин зураг дээрх хорооллын хоёр чигийн гудамж бүрийн хоёр талыг шүүрдэх шаардлагатай болжээ.</p>
-<div id="fig-ex-9-2-13" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex-9-2-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ch09/ex-9-2-13.png" class="img-fluid figure-img" style="width:30.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-9-2-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;11: Гудамж цэвэрлэгчийн хороолол
-</figcaption>
-</figure>
-</div>
+<p><img src="images/ch09/ex-9-2-13.png" class="img-fluid"></p>
 <p>Хамгийн үр ашигтай байхын тулд маршрут нь гудамж бүрийн тал тус бүрийг яг нэг удаа хамрах ёстой. Гудамж цэвэрлэгч машинд зориулж энэ хорооллоор явах хамгийн үр ашигтай маршрутыг ол.</p></li>
 <li><p>Замын гадаргуу хагарахаас хамгаалахын тулд зураг дээрх хорооллын гудамжны гадаргууд битүүмжлэгч түрхэх шаардлагатай болжээ.</p>
-<div id="fig-ex-9-2-14" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex-9-2-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ch09/ex-9-2-14.png" class="img-fluid figure-img" style="width:30.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-9-2-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;12: Битүүмжлэгч түрхэх хороолол
-</figcaption>
-</figure>
-</div>
+<p><img src="images/ch09/ex-9-2-14.png" class="img-fluid"></p>
 <p>Нэг явалтаар машин эдгээр хоёр чигийн гудамжны нэг талд битүүмжлэгч цацаж чадна. Битүүмжлэгч машинд зориулж гудамж бүрийн тал тус бүрийг яг нэг удаа хамрахаар хорооллоор явах маршрутыг ол.</p></li>
 <li><p><span class="math inline">\(G\)</span> граф нь Эйлерийн жимтэй боловч Эйлерийн граф биш гэе. Үүсэх графыг Эйлерийн граф болгохын тулд <span class="math inline">\(G\)</span> дээр ганц ирмэг нэмэх боломжтой юу? Тайлбарла.</p></li>
 <li><p><span class="math inline">\(G\)</span> граф нь Эйлерийн жимтэй бөгөөд сондгой зэрэгтэй хоёр орой нь <span class="math inline">\(e\)</span> ирмэгийн төгсгөлийн оройнууд гэе. <span class="math inline">\(G \setminus \{e\}\)</span> нь заавал Эйлерийн граф байх уу? Тайлбарла.</p></li>
@@ -919,16 +811,7 @@ window.Quarto = {
 <li><p>Дасгал 12-т харуулсан Ромын хэсгийн зохион байгуулалтыг авч үзье. Нэгэн жуулчин ямар ч гүүрийг нэгээс олон удаа гатлахгүйгээр эхэлсэн цэгтээ буцаж ирэх алхалт хийхийг хүсжээ. <strong>(а)</strong> Тибр мөрнийг гаталсан гүүрнүүдийн нэг нь ашиглалтаас гарсан гэж үзье. Гүүр гатлах боломжит хамгийн олон тоо хэд вэ? <strong>(б)</strong> Үүний оронд арал руу орсон гүүрнүүдийн нэг нь ашиглалтаас гарсан бол гүүр гатлах боломжит хамгийн олон тоо хэд вэ?</p></li>
 </ol>
 <p><em>Дараагийн дасгалууд нь доорх зураг дээрх чиглэлтэй графуудад хамаарна.</em></p>
-<div id="fig-ex-9-2-31-36" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex-9-2-31-36-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ch09/ex-9-2-31-36.png" class="img-fluid figure-img" style="width:70.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-9-2-31-36-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;13: Дасгал 31–36-ийн чиглэлтэй графууд (i)–(n)
-</figcaption>
-</figure>
-</div>
+<p><img src="images/ch09/ex-9-2-31-36.png" class="img-fluid"></p>
 <p><em>31-ээс 36 хүртэлх дасгалуудад заасан чиглэлтэй граф нь Эйлерийн циклтэй, Эйлерийн жимтэй, эсвэл аль нь ч үгүй болохыг тодорхойл.</em></p>
 <ol start="31" type="1">
 <li>Граф (i). <span class="math inline">\(\qquad\)</span> 32. Граф (j). <span class="math inline">\(\qquad\)</span> 33. Граф (k).</li>
