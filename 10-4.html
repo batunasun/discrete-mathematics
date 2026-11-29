@@ -625,9 +625,8 @@ window.Quarto = {
   <ul>
   <li><a href="#хайлтын-алгоритмууд-search-algorithms" id="toc-хайлтын-алгоритмууд-search-algorithms" class="nav-link active" data-scroll-target="#хайлтын-алгоритмууд-search-algorithms">Хайлтын алгоритмууд (Search Algorithms)</a></li>
   <li><a href="#алгоритмын-нарийн-төвөгтэй-байдал-complexity-of-algorithms" id="toc-алгоритмын-нарийн-төвөгтэй-байдал-complexity-of-algorithms" class="nav-link" data-scroll-target="#алгоритмын-нарийн-төвөгтэй-байдал-complexity-of-algorithms">Алгоритмын нарийн төвөгтэй байдал (Complexity of Algorithms)</a></li>
-  <li><a href="#функцийн-өсөлт-growth-of-functions" id="toc-функцийн-өсөлт-growth-of-functions" class="nav-link" data-scroll-target="#функцийн-өсөлт-growth-of-functions">Функцийн өсөлт (Growth of Functions)</a></li>
+  <li><a href="#функцийн-өсөлт" id="toc-функцийн-өсөлт" class="nav-link" data-scroll-target="#функцийн-өсөлт">Функцийн өсөлт</a></li>
   <li><a href="#алгоритмын-эрэмбэ-order-of-algorithms" id="toc-алгоритмын-эрэмбэ-order-of-algorithms" class="nav-link" data-scroll-target="#алгоритмын-эрэмбэ-order-of-algorithms">Алгоритмын эрэмбэ (Order of Algorithms)</a></li>
-  <li><a href="#qmd-ийн-төгсгөл-өмнөх-хэсгийн-төгсгөлөөс-шууд-залгана" id="toc-qmd-ийн-төгсгөл-өмнөх-хэсгийн-төгсгөлөөс-шууд-залгана" class="nav-link" data-scroll-target="#qmd-ийн-төгсгөл-өмнөх-хэсгийн-төгсгөлөөс-шууд-залгана">1. <code>10-4.qmd</code>-ийн төгсгөл (Өмнөх хэсгийн төгсгөлөөс шууд залгана)</a></li>
   <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд">10.4 Дасгалууд</a></li>
   </ul>
 </nav>
@@ -655,7 +654,7 @@ window.Quarto = {
 </header>
 
 
-<p>Өмнөх хоёр хэсэгт бид мод олох төрөл бүрийн алгоритмуудыг авч үзсэн. Тодорхой нэг алгоритмын үнэ цэнийг бүрэн үнэлэхийн тулд түүний үр ашгийг, ялангуяа ижил даалгаврыг гүйцэтгэдэг бусад алгоритмуудтай харьцуулан ойлгох шаардлагатай. Мод олох алгоритмуудын үр ашгийн нарийвчилсан судалгаа нь бидний энэ номд авч үзэх хүрээнээс илүү нарийн тул сонирхсон уншигч <code>[1]</code> эсвэл <code>[5]</code>-аас үзэж болно. Үүний оронд бидний зорилго бол алгоритмын үр ашигт дүн шинжилгээ хийх суурь ойлголт өгөх явдал юм. Улмаар бид үүнд сайн суурь болох зарим үндсэн жишээнүүдийг судлах болно. Энэ хэсэгт бид массиваас утга хайх алгоритмууд дээр анхаарлаа төвлөрүүлж судалгаагаа эхлүүлнэ. Дараагийн хэсэгт массивыг эрэмбэлэх алгоритмуудыг авч үзнэ.</p>
+<p>Өмнөх хоёр хэсэгт бид мод олох төрөл бүрийн алгоритмуудыг авч үзсэн. Тодорхой нэг алгоритмын үнэ цэнийг бүрэн үнэлэхийн тулд түүний үр ашгийг, ялангуяа ижил даалгаврыг гүйцэтгэдэг бусад алгоритмуудтай харьцуулан ойлгох шаардлагатай. Мод олох алгоритмуудын үр ашгийн нарийвчилсан судалгаа нь бидний энэ хичээлээр авч үзэх хүрээнээс илүү нарийн тул сонирхсон уншигч <code>[1]</code> эсвэл <code>[5]</code>-аас үзэж болно. Үүний оронд бидний зорилго бол алгоритмын үр ашигт дүн шинжилгээ хийх суурь ойлголт өгөх явдал юм. Улмаар бид үүнд сайн суурь болох зарим үндсэн жишээнүүдийг судлах болно. Энэ хэсэгт бид массиваас утга хайх алгоритмууд дээр анхаарлаа төвлөрүүлж судалгаагаа эхлүүлнэ. Дараагийн хэсэгт массивыг эрэмбэлэх алгоритмуудыг авч үзнэ.</p>
 <section id="хайлтын-алгоритмууд-search-algorithms" class="level3">
 <h3 class="anchored" data-anchor-id="хайлтын-алгоритмууд-search-algorithms">Хайлтын алгоритмууд (Search Algorithms)</h3>
 <p>Программчлалын нийтлэг хэрэгцээ бол өгөгдлийн сан гэх мэт өгөгдлийн цуглуулгаас тодорхой нэг зүйлийг хайх явдал юм. Магадгүй тодорхой ДНХ-ийн шинж тэмдэгтэй сэжигтнийг хайж байгаа эсвэл дэлгүүр тодорхой бараа агуулахад байгаа эсэхийг мэдэхийг хүсэж байж болно. Хэлэлцүүлгээ хялбарчлахын тулд хайж буй өгөгдлүүд массивт тоо хэлбэрээр хадгалагдсан гэж үзье.</p>
@@ -860,10 +859,19 @@ c_{k+1} &amp;= 1 + c_{\lceil \frac{k+1}{2} \rceil} \\
 </tbody>
 </table>
 <p>болон Зураг 10.26 дахь графикаас (зургийг хялбарчлах үүднээс дээд бүхэл функцийг орхисон) эцсийн дүндээ <span class="math inline">\(n\)</span> нь <span class="math inline">\(1 + \lceil \log_2 n \rceil\)</span>-ээс илүү хурдан томорч байгааг харж чадна. Энэ нь биднийг Хоёртын хайлт нь Дараалсан хайлтаас илүү үр ашигтай гэж дүгнэхэд хүргэдэг. Гэсэн хэдий ч бид эхлээд нэг функц нөгөөгөөсөө илүү хурдан томрох ойлголтыг тодруулах хэрэгтэй.</p>
-<p>{#fig-fig-10-26 width=35%}</p>
+<div id="fig-fig-10-26" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fig-10-26-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/ch10/fig-10-26.png" class="img-fluid figure-img" style="width:35.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fig-10-26-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;1: <span class="math inline">\(y = x\)</span>, <span class="math inline">\(y = 1 + \log_2(x)\)</span> фунцуудын өсөлт
+</figcaption>
+</figure>
+</div>
 </section>
-<section id="функцийн-өсөлт-growth-of-functions" class="level3">
-<h3 class="anchored" data-anchor-id="функцийн-өсөлт-growth-of-functions">Функцийн өсөлт (Growth of Functions)</h3>
+<section id="функцийн-өсөлт" class="level3">
+<h3 class="anchored" data-anchor-id="функцийн-өсөлт">Функцийн өсөлт</h3>
 <p>Зураг 10.26 дахь график нь <span class="math inline">\(y = x\)</span> функц <span class="math inline">\(y = 1 + \log_2(x)\)</span> функцээс илүү хурдан өсөж байгааг харуулж байна. Энэ өгүүлбэрийг <strong>их-<span class="math inline">\(O\)</span> тэмдэглэгээ</strong> (big-<span class="math inline">\(O\)</span> notation)-г оруулж ирснээр нарийвчлалтай болгоно.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -913,7 +921,16 @@ c_{k+1} &amp;= 1 + c_{\lceil \frac{k+1}{2} \rceil} \\
 </div>
 <p><strong>Баталгаа.</strong> <span class="math inline">\(b &gt; 0\)</span> байх ямар нэгэн <span class="math inline">\(m_1, m_2, b \in \mathbb{Z}\)</span> тоонуудын хувьд <span class="math inline">\(r_1 = \frac{m_1}{b}\)</span> ба <span class="math inline">\(r_2 = \frac{m_2}{b}\)</span> гэж бичье. Бэхлэгдсэн дурын <span class="math inline">\(x \ge 1\)</span> хувьд <span class="math inline">\(\forall n \in \mathbb{N}, \, x^n \ge 1\)</span> гэдгийг индукцээр батлахад хялбар. Улмаар <span class="math inline">\(x^{m_2 - m_1} \ge 1\)</span> болох ба хоёр талыг <span class="math inline">\(x^{m_1}\)</span>-ээр үржүүлбэл <span class="math inline">\(x^{m_1} \le x^{m_2}\)</span> болно. <span class="math inline">\(b\)</span>-р зэргийн язгуур авбал <span class="math inline">\(x^{r_1} = x^{\frac{m_1}{b}} \le x^{\frac{m_2}{b}} = x^{r_2}\)</span> болно. <span class="math inline">\(\square\)</span></p>
 <p>Хэрэв <span class="math inline">\(r_1, r_2 \in \mathbb{Q}\)</span> ба <span class="math inline">\(r_1 \le r_2\)</span> бол Лемм 10.11 болон Тодорхойлолт 10.8-аас (<span class="math inline">\(C = 1\)</span> ба <span class="math inline">\(d = 1\)</span> авбал) <span class="math inline">\(x^{r_1} \in O(x^{r_2})\)</span> гэдэг нь мөрдөн гарна. Бид <span class="math inline">\(O(x^{r_1}) \subseteq O(x^{r_2})\)</span> гэж бичиж болох энэ үр дүн Зураг 10.27 дахь графикуудад тусгагдсан байна. Цаашилбал, Лемм 10.11-ийг олон гишүүнтийн өсөлтийн тухай ерөнхий үр дүнг батлахад ашиглаж болно.</p>
-<p>{#fig-fig-10-27 width=35%}</p>
+<div id="fig-fig-10-27" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fig-10-27-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/ch10/fig-10-27.png" class="img-fluid figure-img" style="width:35.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fig-10-27-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;2: Зэрэгт фунцкуудын өсөлт
+</figcaption>
+</figure>
+</div>
 <div class="callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -981,7 +998,16 @@ c_{k+1} &amp;= 1 + c_{\lceil \frac{k+1}{2} \rceil} \\
 </div>
 </div>
 <p>Жишээ 10.20-ийн үр дүн Зураг 10.28-д тусгагдсан байна. <span class="math inline">\(x^2\)</span> болон <span class="math inline">\(3x^2 + 5x + 2\)</span> нь ижил өсөлтийн эрэмбэтэй гэдгийг <span class="math inline">\(O(x^2) = O(3x^2 + 5x + 2)\)</span> гэж бичиж мөн илэрхийлж болно.</p>
-<p>{#fig-fig-10-28 width=35%}</p>
+<div id="fig-fig-10-28" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fig-10-28-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/ch10/fig-10-28.png" class="img-fluid figure-img" style="width:35.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fig-10-28-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;3: <span class="math inline">\(y = x^2\)</span>, <span class="math inline">\(y =3x^2 + 5x + 2\)</span> харьцуулалт
+</figcaption>
+</figure>
+</div>
 <p>Ерөнхий тохиолдолд ижил зэрэгтэй олон гишүүнтүүд ижил өсөлтийн эрэмбэтэй байдаг. Үнэндээ <span class="math inline">\(f(x) \in O(g(x))\)</span>-ийг тодорхойлж буй <span class="math inline">\(|f(x)| \le C|g(x)|\)</span> тэнцэтгэл бишид <span class="math inline">\(C\)</span> тогтмолыг зөвшөөрсөн явдал болон <span class="math inline">\(C = 1\)</span> байхыг шаардаагүй явдал нь ижил зэрэгтэй олон гишүүнтүүдийн өсөлтийн хурдыг адилтгах боломжийг бидэнд олгодог. Үнэндээ Зураг 10.27 дахь өсөлтийн хурдыг хамгийн тод ялгаж буй зүйл бол зэрэг юм.</p>
 <p>Бид нэг <span class="math inline">\(f(x)\)</span> функц нөгөө <span class="math inline">\(g(x)\)</span> функцээс эрс удаан өсөлтийн хурдтай байх тохиолдлуудыг сонирхож байна. Үүний тулд бидэнд яг <span class="math inline">\(f(x) \in O(g(x))\)</span> боловч <span class="math inline">\(g(x) \notin O(f(x))\)</span> байх шаардлагатай. Функцийн өсөлтийн хурд дээрх эрс тэнцэтгэл биш <span class="math inline">\(&lt;\)</span>-тэй төстэй энэ харьцуулалт нь жинхэнэ дэд олонлогийн <span class="math inline">\(\subset\)</span> харьцаагаар илэрхийлэгдэх нь гайхах зүйл биш юм. Дараах леммийн баталгааг дасгалд үлдээв.</p>
 <div class="callout callout-style-default callout-important no-icon callout-titled">
@@ -1048,13 +1074,21 @@ c_{k+1} &amp;= 1 + c_{\lceil \frac{k+1}{2} \rceil} \\
 </div>
 </div>
 <p>Теорем 10.16-ийн баталгааны зарим хэсгийг дасгалд үлдээсэн. Энд бид Теорем 10.16-ийн нэгэн тусгай тохиолдлыг баталъя.</p>
-<p><strong><code>10-4.qmd</code></strong> файлыг бүрэн дуусгаж (Жишээ 10.21, Хүснэгт 10.2 болон 1–52-р дасгалууд), мөн <strong>10.5-р зүйл: Алгоритмын шинжилгээ (2-р хэсэг) (<code>10-5.qmd</code>)</strong>-ийн онолын хэсгийг (Шийдвэрийн мод, Оруулан эрэмбэлэх, Нэгтгэн эрэмбэлэх алгоритмууд, Теорем 10.17, Хүснэгт 10.3 ба 1–4-р дасгалууд) таны Quarto номын стандартын дагуу орчуулж бэлтгэлээ.</p>
-</section>
-<section id="qmd-ийн-төгсгөл-өмнөх-хэсгийн-төгсгөлөөс-шууд-залгана" class="level3">
-<h3 class="anchored" data-anchor-id="qmd-ийн-төгсгөл-өмнөх-хэсгийн-төгсгөлөөс-шууд-залгана">1. <code>10-4.qmd</code>-ийн төгсгөл (Өмнөх хэсгийн төгсгөлөөс шууд залгана)</h3>
-<p>```markdown ::: {.callout-tip icon=false} ## Жишээ 10.21 <span class="math inline">\(O(n^2) \subset O(3^n)\)</span> болохыг харуул.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 10.21
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(O(n^2) \subset O(3^n)\)</span> болохыг харуул.</p>
 <p><strong>Баталгаа.</strong> Эхлээд бид <span class="math inline">\(n^2 \in O(3^n)\)</span> болохыг харуулах ёстой. Үүнийг <span class="math inline">\(\forall n \ge 1, \, n^2 \le 3^n\)</span> гэж индукцээр баталж гүйцэтгэнэ. <span class="math inline">\(1^2 \le 3^1\)</span> ба <span class="math inline">\(2^2 \le 3^2\)</span> тул <span class="math inline">\(k \ge 2\)</span> ба <span class="math inline">\(k^2 \le 3^k\)</span> гэж үзье. Эндээс: <span class="math display">\[(k + 1)^2 = k^2 + 2k + 1 \le k^2 + k^2 + k^2 = 3k^2 \le 3 \cdot 3^k = 3^{k+1}\]</span> болно. Иймд <span class="math inline">\(n^2 \in O(3^n)\)</span>.</p>
-<p>Хоёрдугаарт, бид <span class="math inline">\(3^n \notin O(n^2)\)</span> болохыг харуулах ёстой. Тиймээс эсрэгээс нь сэтгэж, <span class="math inline">\(\forall n &gt; d, \, 3^n \le C n^2\)</span> байх <span class="math inline">\(C\)</span> ба <span class="math inline">\(d\)</span> тогтмолууд оршино гэж үзье. <span class="math inline">\(N\)</span> нь <span class="math inline">\(C\)</span> болон <span class="math inline">\(d\)</span> хоёулангаас нь их бүхэл тоо байг. Тэгвэл тухайлбал <span class="math inline">\(3^N \le C N^2\)</span> болно. Гэвч 4.3-р хэсгийн Дасгал 6 болон <span class="math inline">\(N\)</span>-ийн сонголтоос харахад <span class="math inline">\(3^N \ge N^3 &gt; C N^2\)</span> болно. Энэ нь зөрчил юм. Иймд <span class="math inline">\(3^n \notin O(n^2)\)</span>. <span class="math inline">\(\square\)</span> :::</p>
+<p>Хоёрдугаарт, бид <span class="math inline">\(3^n \notin O(n^2)\)</span> болохыг харуулах ёстой. Тиймээс эсрэгээс нь сэтгэж, <span class="math inline">\(\forall n &gt; d, \, 3^n \le C n^2\)</span> байх <span class="math inline">\(C\)</span> ба <span class="math inline">\(d\)</span> тогтмолууд оршино гэж үзье. <span class="math inline">\(N\)</span> нь <span class="math inline">\(C\)</span> болон <span class="math inline">\(d\)</span> хоёулангаас нь их бүхэл тоо байг. Тэгвэл тухайлбал <span class="math inline">\(3^N \le C N^2\)</span> болно. Гэвч 4.3-р хэсгийн Дасгал 6 болон <span class="math inline">\(N\)</span>-ийн сонголтоос харахад <span class="math inline">\(3^N \ge N^3 &gt; C N^2\)</span> болно. Энэ нь зөрчил юм. Иймд <span class="math inline">\(3^n \notin O(n^2)\)</span>. <span class="math inline">\(\square\)</span></p>
+</div>
+</div>
 <p>Ямар нэгэн <span class="math inline">\(b &gt; 1\)</span>-ийн хувьд <span class="math inline">\(\Theta(\log_b n)\)</span> байх алгоритмыг <strong>логарифм</strong> (logarithmic), ямар нэгэн <span class="math inline">\(m \in \mathbb{Z}^+\)</span>-ийн хувьд <span class="math inline">\(\Theta(n^m)\)</span> байх алгоритмыг <strong>олон гишүүнт</strong> (polynomial), харин ямар нэгэн <span class="math inline">\(b &gt; 1\)</span>-ийн хувьд <span class="math inline">\(\Theta(b^n)\)</span> байх алгоритмыг <strong>илтгэгч</strong> (exponential) алгоритм гэнэ. Олон гишүүнт алгоритмаар шийдэгдэж чадах бодлогуудыг <strong><span class="math inline">\(\text{P}\)</span> ангид</strong> харьяалагдана гэнэ. Санал болгосон шийдлийн зөв эсэхийг олон гишүүнт алгоритмаар шалгаж болох бодлогуудыг детерминист бус олон гишүүнт алгоритмуудын анги буюу <strong><span class="math inline">\(\text{NP}\)</span> ангид</strong> харьяалагдана гэнэ. Хэдийгээр <span class="math inline">\(\text{P} \subseteq \text{NP}\)</span> гэдэг нь мэдэгдэж байгаа боловч <span class="math inline">\(\text{P} = \text{NP}\)</span> мөн эсэхийг тодорхойлох нь компьютерын шинжлэх ухааны шийдэгдээгүй алдартай тулгамдсан асуудал юм. Түүнчлэн <strong><span class="math inline">\(\text{NP}\)</span>-бүрэн</strong> (<span class="math inline">\(\text{NP}\)</span>-complete) гэж нэрлэгдэх бодлогуудын анги байдаг бөгөөд эдгээр нь <span class="math inline">\(\text{P}\)</span> ангид ордог эсэх нь тодорхойгүй боловч тэр ангийн аль нэг бодлогыг <span class="math inline">\(\text{P}\)</span> ангид ордог гэж баталж чадвал тэр ангийн бүх бодлого <span class="math inline">\(\text{P}\)</span> ангид ордог болох нь батлагдах онцлогтой. 10.2-р хэсгийн төгсгөлд тайлбарласан худалдааны төлөөлөгчийн бодлого нь магадгүй <span class="math inline">\(\text{NP}\)</span>-бүрэн бодлогын хамгийн алдартай жишээ юм. Сонирхсон уншигч дэлгэрэнгүй хэлэлцүүлгийг <code>[1]</code> эсвэл <code>[5]</code>-аас үзэж болно.</p>
 <p>Теорем 10.16 дахь төрөл бүрийн нарийн төвөгтэй байдалтай холбоотой ажиллах хугацааны харьцангуй ялгааг мэдрэхийн тулд компьютер <span class="math inline">\(4\)</span> гигагерц (<span class="math inline">\(4\text{ GHz}\)</span>) хурдтай гэж үзье. Энэ нь онолын хувьд ийм машин секундэд ойролцоогоор <span class="math inline">\(4\)</span> тэрбум заавар (үйлдэл) гүйцэтгэж чадна гэсэн үг юм. Хэрэв заавар бүрийг алгоритмын нарийн төвөгтэй байдалд тоологдож буй үйлдэлтэй харгалзуулж үзвэл Хүснэгт 10.2-т <span class="math inline">\(n = 100\)</span> болон <span class="math inline">\(n = 100,000\)</span> хэмжээтэй оролтын үед Теорем 10.16 дахь янз бүрийн нарийн төвөгтэй байдлуудад харгалзах харьцангуй ажиллах хугацааг тусгасан болно. Тухайлбал, олон гишүүнт алгоритм нь илтгэгч алгоритмаас асар их давуу талтай болохыг бид харж байна.</p>
 <div id="tbl-10-2" class="quarto-float quarto-figure quarto-figure-center anchored">
