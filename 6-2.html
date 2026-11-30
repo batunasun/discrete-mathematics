@@ -716,6 +716,10 @@ window.Quarto = {
    
   <ul>
   <li><a href="#sec-permutations" id="toc-sec-permutations" class="nav-link active" data-scroll-target="#sec-permutations">Сэлгэмэл</a></li>
+  <li><a href="#sec-combinations" id="toc-sec-combinations" class="nav-link" data-scroll-target="#sec-combinations">Хэсэглэл</a></li>
+  <li><a href="#sec-permutations-vs-combinations" id="toc-sec-permutations-vs-combinations" class="nav-link" data-scroll-target="#sec-permutations-vs-combinations">Сэлгэмэл ба хэсэглэлийн ялгаа</a></li>
+  <li><a href="#sec-proof-of-theorem-6-4" id="toc-sec-proof-of-theorem-6-4" class="nav-link" data-scroll-target="#sec-proof-of-theorem-6-4">Теорем 6.4-ийн баталгаа</a></li>
+  <li><a href="#sec-exercises-6-2" id="toc-sec-exercises-6-2" class="nav-link" data-scroll-target="#sec-exercises-6-2">6.2-р хэсгийн дасгалууд</a></li>
   </ul>
 </nav>
     </div>
@@ -843,11 +847,8 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Хэрэв авч үзэж буй <span class="math inline">\(n = 5\)</span> объектын олонлог нь <span class="math inline">\(S = \{a, b, c, d, e\}\)</span> ба <span class="math inline">\(k = 3\)</span> бол <span class="math inline">\(S\)</span>-ээс 3 элементээр авсан боломжит бүх сэлгэмэлүүдийг <a href="#fig-6-4" class="quarto-xref">Зураг&nbsp;<span>32.1</span></a>-т жагсаав. Бид <span class="math inline">\(P(5, 3) = 60\)</span> болохыг харж байна.</p>
-<div id="fig-6-4" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-6-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p><span class="math display">\[
+<p>Хэрэв авч үзэж буй <span class="math inline">\(n = 5\)</span> объектын олонлог нь <span class="math inline">\(S = \{a, b, c, d, e\}\)</span> ба <span class="math inline">\(k = 3\)</span> бол <span class="math inline">\(S\)</span>-ээс 3 элементээр авсан боломжит бүх сэлгэмэлүүдийг <span class="quarto-unresolved-ref">?fig-6-4</span>-т жагсаав. Бид <span class="math inline">\(P(5, 3) = 60\)</span> болохыг харж байна.</p>
+<p>{#fig-6-4} <span class="math display">\[
 \begin{array}{cccccccccc}
 abc &amp; abd &amp; abe &amp; acd &amp; ace &amp; ade &amp; bcd &amp; bce &amp; bde &amp; cde \\
 acb &amp; adb &amp; aeb &amp; adc &amp; aec &amp; aed &amp; bdc &amp; bec &amp; bed &amp; ced \\
@@ -858,10 +859,6 @@ cba &amp; dba &amp; eba &amp; dca &amp; eca &amp; eda &amp; dcb &amp; ecb &amp; 
 \end{array}
 \]</span> <span class="math inline">\(S = \{a, b, c, d, e\}\)</span>-ээс 3 хэмжээтэй авсан сэлгэмэлүүд</p>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-6-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;32.1
-</figcaption>
-</figure>
 </div>
 <p>Жишээ 6.10-д бид <span class="math inline">\(P(30, 3) = 24360\)</span>-ийг бодсон. Жишээ 6.11 нь <span class="math inline">\(P(10, 6) = 151200\)</span> болохыг харуулсан. Эдгээр жишээнд ашигласан үндэслэлүүдийг хялбархан өргөтгөж <span class="math inline">\(P(n, k)\)</span>-ийн ерөнхий томьёог гарган авч болно.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
@@ -890,6 +887,7 @@ cba &amp; dba &amp; eba &amp; dca &amp; eca &amp; eda &amp; dcb &amp; ecb &amp; 
 <p><span class="math display">\[P(25, 5) = \frac{25!}{20!} = 25 \cdot 24 \cdot 23 \cdot 22 \cdot 21 = 6{,}375{,}600.\]</span> <span class="math inline">\(\blacksquare\)</span></p>
 </div>
 </div>
+</section>
 <section id="sec-combinations" class="level3">
 <h3 class="anchored" data-anchor-id="sec-combinations">Хэсэглэл</h3>
 <p>Зарим тоолох бодлогод эрэмбэлэх шаардлага байдаг бол зарим нөхцөлд эрэмбэ дараалал чухал биш байдаг. Жишээлбэл, 1-р бүлэгт олонлогийн элементүүдийг ямар нэг тодорхой дарааллаар жагсаах шаардлагагүйг бид харсан.</p>
@@ -916,7 +914,7 @@ cba &amp; dba &amp; eba &amp; dca &amp; eca &amp; eda &amp; dcb &amp; ecb &amp; 
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Хэрэв авч үзэж буй <span class="math inline">\(n = 5\)</span> объектын олонлог нь <span class="math inline">\(S = \{a, b, c, d, e\}\)</span> ба <span class="math inline">\(k = 3\)</span> бол <span class="math inline">\(S\)</span>-ээс 3 элементээр авсан боломжит бүх хэсэглэлүүдийг <a href="#fig-6-5" class="quarto-xref">Зураг&nbsp;<span>32.2</span></a>-т жагсаав. 5 объектоос 3 объектоор авсан хэсэглэлийн тоо 10-тай тэнцүү болохыг бид харж байна.</p>
+<p>Хэрэв авч үзэж буй <span class="math inline">\(n = 5\)</span> объектын олонлог нь <span class="math inline">\(S = \{a, b, c, d, e\}\)</span> ба <span class="math inline">\(k = 3\)</span> бол <span class="math inline">\(S\)</span>-ээс 3 элементээр авсан боломжит бүх хэсэглэлүүдийг <a href="#fig-6-5" class="quarto-xref">Зураг&nbsp;<span>32.1</span></a>-т жагсаав. 5 объектоос 3 объектоор авсан хэсэглэлийн тоо 10-тай тэнцүү болохыг бид харж байна.</p>
 <div id="fig-6-5" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-6-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -928,7 +926,7 @@ cba &amp; dba &amp; eba &amp; dca &amp; eca &amp; eda &amp; dcb &amp; ecb &amp; 
 \]</span> <span class="math inline">\(S = \{a, b, c, d, e\}\)</span>-ээс 3 хэмжээтэй авсан хэсэглэлүүд</p>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-6-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;32.2
+Зураг&nbsp;32.1
 </figcaption>
 </figure>
 </div>
@@ -1025,7 +1023,7 @@ cba &amp; dba &amp; eba &amp; dca &amp; eca &amp; eda &amp; dcb &amp; ecb &amp; 
 <img src="images/exm-6-19-postnet.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-exm-6-19-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;32.3: 23286-9291 кодын Postnet код
+Зураг&nbsp;32.2: 23286-9291 кодын Postnet код
 </figcaption>
 </figure>
 </div>
@@ -1101,7 +1099,7 @@ cba &amp; dba &amp; eba &amp; dca &amp; eca &amp; eda &amp; dcb &amp; ecb &amp; 
 <section id="sec-proof-of-theorem-6-4" class="level3">
 <h3 class="anchored" data-anchor-id="sec-proof-of-theorem-6-4">Теорем 6.4-ийн баталгаа</h3>
 <p>Энд хялбар байх үүднээс <span class="math inline">\(n\)</span> хэмжээтэй олонлогоос <span class="math inline">\(k\)</span> элементээр авсан хэсэглэлийн тоог <span class="math inline">\(C(n, k)\)</span> гэж тэмдэглэе. Бидний зорилго бол <span class="math inline">\(C(n, k) = \frac{P(n, k)}{k!}\)</span> болохыг харуулах явдал юм. Үүнийг <span class="math inline">\(P(n, k)\)</span>-аар тоологдох сэлгэмэлүүдийг <span class="math inline">\(C(n, k)\)</span>-аар тоологдох хэсэглэлүүдтэй холбох замаар гүйцэтгэнэ. Ерөнхий баталгаа өгөхийн өмнө тодорхой нэг жишээг бодох нь тустай.</p>
-<p><span class="math inline">\(n = 5\)</span>, <span class="math inline">\(k = 3\)</span> бөгөөд 5 элементтэй олонлог нь <span class="math inline">\(S = \{a, b, c, d, e\}\)</span> байх тохиолдлыг авч үзье. <span class="math inline">\(S\)</span>-ээс 3 элементээр авсан <span class="math inline">\(P(5, 3) = 60\)</span> сэлгэмэлийг <a href="#fig-6-4" class="quarto-xref">Зураг&nbsp;<span>32.1</span></a>-т, <span class="math inline">\(C(5, 3) = 10\)</span> хэсэглэлийг <a href="#fig-6-5" class="quarto-xref">Зураг&nbsp;<span>32.2</span></a>-т жагсаасан. Хэсэглэлээс сэлгэмэл нь хамаагүй олон байгаа нь тодорхой. Үнэндээ нэг ижил хэсэглэлд харгалзах ялгаатай сэлгэмэлүүд байна. Жишээлбэл, <a href="#fig-6-4" class="quarto-xref">Зураг&nbsp;<span>32.1</span></a>-ийн эхний багана дахь бүх сэлгэмэлүүд <span class="math inline">\(\{a, b, c\}\)</span> хэсэглэлд харгалзана. Ерөнхийдөө нэг ижил хэсэглэлд харгалзах сэлгэмэлүүдийг нэгтгэн бүлэглэж болно. <a href="#fig-6-4" class="quarto-xref">Зураг&nbsp;<span>32.1</span></a>-т эдгээр бүлгүүд нь баганууд юм. Багана бүр нь түүнд агуулагдах 3 элементийн <span class="math inline">\(3! = 6\)</span> ялгаатай эрэмбэлэлтийг жагсаасан байна. Бүлэг бүр 6 хэмжээтэй тул бүлгүүдийн (хэсэглэлүүдийн) тоо нь <span class="math inline">\(\frac{60}{6} = 10\)</span> байх ёстой. Өөрөөр хэлбэл, <span class="math inline">\(C(5, 3) = \frac{P(5, 3)}{3!}\)</span>.</p>
+<p><span class="math inline">\(n = 5\)</span>, <span class="math inline">\(k = 3\)</span> бөгөөд 5 элементтэй олонлог нь <span class="math inline">\(S = \{a, b, c, d, e\}\)</span> байх тохиолдлыг авч үзье. <span class="math inline">\(S\)</span>-ээс 3 элементээр авсан <span class="math inline">\(P(5, 3) = 60\)</span> сэлгэмэлийг <span class="quarto-unresolved-ref">?fig-6-4</span>-т, <span class="math inline">\(C(5, 3) = 10\)</span> хэсэглэлийг <a href="#fig-6-5" class="quarto-xref">Зураг&nbsp;<span>32.1</span></a>-т жагсаасан. Хэсэглэлээс сэлгэмэл нь хамаагүй олон байгаа нь тодорхой. Үнэндээ нэг ижил хэсэглэлд харгалзах ялгаатай сэлгэмэлүүд байна. Жишээлбэл, <span class="quarto-unresolved-ref">?fig-6-4</span>-ийн эхний багана дахь бүх сэлгэмэлүүд <span class="math inline">\(\{a, b, c\}\)</span> хэсэглэлд харгалзана. Ерөнхийдөө нэг ижил хэсэглэлд харгалзах сэлгэмэлүүдийг нэгтгэн бүлэглэж болно. <span class="quarto-unresolved-ref">?fig-6-4</span>-т эдгээр бүлгүүд нь баганууд юм. Багана бүр нь түүнд агуулагдах 3 элементийн <span class="math inline">\(3! = 6\)</span> ялгаатай эрэмбэлэлтийг жагсаасан байна. Бүлэг бүр 6 хэмжээтэй тул бүлгүүдийн (хэсэглэлүүдийн) тоо нь <span class="math inline">\(\frac{60}{6} = 10\)</span> байх ёстой. Өөрөөр хэлбэл, <span class="math inline">\(C(5, 3) = \frac{P(5, 3)}{3!}\)</span>.</p>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong>Теорем 6.4-ийн баталгаа.</strong> <span class="math inline">\(S = \{a_1, a_2, \ldots, a_n\}\)</span> нь <span class="math inline">\(n\)</span> хэмжээтэй олонлог байг. <span class="math inline">\(S\)</span>-ээс <span class="math inline">\(k\)</span> хэмжээтэй авсан бүх сэлгэмэлийн жагсаалт <span class="math inline">\(P(n, k)\)</span> хэмжээтэй байна. Энэ жагсаалт дахь <span class="math inline">\(a_{i_1} a_{i_2} \cdots a_{i_k}\)</span> сэлгэмэл бүр <span class="math inline">\(k\)</span> хэмжээтэй <span class="math inline">\(\{a_{i_1}, a_{i_2}, \ldots, a_{i_k}\}\)</span> хэсэглэлд харгалзана. Нэг ижил хэсэглэлд харгалзах бүх сэлгэмэлүүдийг нэг бүлэгт нэгтгэе. Ингэж гарган авсан бүлгүүдийн тоо нь <span class="math inline">\(C(n, k)\)</span> хэсэглэлийн тоо болно.</p>
 <p><span class="math inline">\(a_{i_1} a_{i_2} \cdots a_{i_k}\)</span> ба <span class="math inline">\(a_{j_1} a_{j_2} \cdots a_{j_k}\)</span> хоёр сэлгэмэл нь зөвхөн <span class="math inline">\(a_{j_1} a_{j_2} \cdots a_{j_k}\)</span> нь <span class="math inline">\(a_{i_1} a_{i_2} \cdots a_{i_k}\)</span>-ийн эрэмбэлэлт байх үед л нэг ижил хэсэглэлд харгалзана. <span class="math inline">\(\{a_{i_1}, a_{i_2}, \ldots, a_{i_k}\}\)</span>-ийн <span class="math inline">\(k!\)</span> эрэмбэлэлт байдаг тул бүлэг бүр <span class="math inline">\(k!\)</span> хэмжээтэй байна. Иймд бүлгүүдийн тоо нь <span class="math inline">\(\frac{P(n, k)}{k!}\)</span> байх ёстой. Өөрөөр хэлбэл, <span class="math inline">\(C(n, k) = \frac{P(n, k)}{k!}\)</span>.</p>
@@ -1210,7 +1208,7 @@ cba &amp; dba &amp; eba &amp; dca &amp; eca &amp; eda &amp; dcb &amp; ecb &amp; 
 <img src="images/ex-6-2-30.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-6-2-30-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;32.4: Дартсын самбар
+Зураг&nbsp;32.3: Дартсын самбар
 </figcaption>
 </figure>
 </div>
@@ -1246,7 +1244,7 @@ cba &amp; dba &amp; eba &amp; dca &amp; eca &amp; eda &amp; dcb &amp; ecb &amp; 
 <img src="images/ex-6-2-43.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-6-2-43-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;32.5: INFORMS-ийн Postnet код
+Зураг&nbsp;32.4: INFORMS-ийн Postnet код
 </figcaption>
 </figure>
 </div></li>
@@ -1257,7 +1255,7 @@ cba &amp; dba &amp; eba &amp; dca &amp; eca &amp; eda &amp; dcb &amp; ecb &amp; 
 <img src="images/ex-6-2-44.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-6-2-44-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Зураг&nbsp;32.6: MAA-ийн Postnet код
+Зураг&nbsp;32.5: MAA-ийн Postnet код
 </figcaption>
 </figure>
 </div>
@@ -1288,9 +1286,6 @@ cba &amp; dba &amp; eba &amp; dca &amp; eca &amp; eda &amp; dcb &amp; ecb &amp; 
 </ol>
 
 
-</section>
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->
