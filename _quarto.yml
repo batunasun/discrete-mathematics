@@ -6,8 +6,23 @@ language:
   crossref-fig-title: "Зураг"
 
 crossref:
-  chapters: false
-
+  fig-title: "Зураг"
+  tbl-title: "Хүснэгт"
+  thm-title: "Теорем"
+  lem-title: "Лемм"
+  cor-title: "Мөрдөлгөө"
+  def-title: "Тодорхойлолт"
+  exm-title: "Жишээ"
+  prf-title: "Баталгаа"
+  fig-prefix: "Зураг"
+  tbl-prefix: "Хүснэгт"
+  thm-prefix: "Теорем"
+  lem-prefix: "Лемм"
+  cor-prefix: "Мөрдөлгөө"
+  def-prefix: "Тодорхойлолт"
+  exm-prefix: "Жишээ"
+  chapters: true
+  
 book:
   title: "Дискрет математик"
   #subtitle: ""
@@ -17,7 +32,7 @@ book:
     logo: images/must-logo.png
   cover-image: images/cover.png
   #favicon: images/must-logo.png
-      
+    
   chapters:
     - index.qmd
     - 0.qmd
