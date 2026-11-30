@@ -57,13 +57,13 @@ book:
 
     - part: 5.qmd
       chapters:
-        #- 5-1.qmd
-        #- 5-2.qmd
-        #- 5-3.qmd
-        #- 5-4.qmd
-        #- 5-5.qmd
-        #- 5-6.qmd
-        #- 5-7.qmd
+        - 5-1.qmd
+        - 5-2.qmd
+        - 5-3.qmd
+        - 5-4.qmd
+        - 5-5.qmd
+        - 5-6.qmd
+        - 5-7.qmd
 
     #- part: 6.qmd
      # chapters:
