@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Сэлгэмэл ба хэсэглэл – Дискрет математик</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./6-3.html" rel="next">
+<link href="./6-1.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./6.html">Тоолох үндсэн аргууд</a></li><li class="breadcrumb-item"><a href="./6-2.html"><span class="chapter-title">Сэлгэмэл ба хэсэглэл</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Дискрет математик</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">0.Тоонуудыг дүрслэх нь</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1. Хэллэг ба Олонлог</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="Toggle section: 1. Хэллэг ба Олонлог">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1.1 Өгүүлбэрийн хэлбэр ба логик квивалентууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1.5 Хүчинтэй аргументууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2. Энгийн баталгааны арга</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: 2. Энгийн баталгааны арга">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2.1 Шууд үзүүлэх арга (Direct Demonstration)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2.2 Ерөнхий үзүүлэх арга (1-р хэсэг) (General Demonstration (Part 1))</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2.3 Ерөнхий баталгаажуулалт (2-р хэсэг)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2.4 Шууд бус аргументууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2.5 Тохиолдолд хуваах (Splitting into Cases)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2-р бүлгийн бодлого</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3. Тооны онолын үндэс</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: 3. Тооны онолын үндэс">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3.1. Хуваагчид</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3.2. Бүрэн эрэмбэлэгдэх зарчмын мөрдөлгөөнүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3.3. Евклидийн алгоритм ба лемм</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3.4. Рационал тоонууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3.5. Иррационал тоонууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3.6. Модулийн арифметик (Modular Arithmetic)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3-р бүлгийн тойм бодлогууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4. Бүхэл тоон индек</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: 4. Бүхэл тоон индек">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4.1 Дараалал, Индексжүүлэлт, ба Рекурс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4.2 Сигма тэмдэглэгээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4.3 Математик индукц, танилцуулга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4.4 Индукц ба Нийлбэрүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4.5 Хүчтэй индукц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4.6 Биномын теорем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4-р бүлгийн бодлого</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Харьцаа</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Харьцаа">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ерөнхий харьцаа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Олонлог дээрх тусгай харьцаанууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Функцийн үндэс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Тусгай функцүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Олонлогийн ерөнхий байгуулалтууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Олонлогийн чадал</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5-р бүлгийн бататгах бодлогууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Тоолох үндсэн аргууд</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Тоолох үндсэн аргууд">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Үржүүлэх зарчим</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-2.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Сэлгэмэл ба хэсэглэл</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Нэмэх ба хасах зарчим</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Магадлал</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Хэсэглэлийн хэрэглээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Илүү тооллыг залруулах нь</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6-р бүлгийн бататгах бодлогууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">8. Графын онол</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: 8. Графын онол">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8.1.Сэдэл ба Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8.2. Матриц ба тусгай графууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8.3 Изоморфизм</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8.4 Инвариантууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8.5 Чиглэгдсэн графууд ба Марковын гинжин хэлхээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8-р бүлгийн бодлого</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">9. Графын шинж чанарууд</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: 9. Графын шинж чанарууд">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9.1 Холбоост чанар (Connectivity)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9.2 Эйлерийн цикл (Euler Circuits)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9.3 Гамильтоны цикл (Hamiltonian Cycles)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9.4 Хавтгай граф (Planar Graphs)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9.5 Өнгөний тоо (Chromatic Number)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9-р бүлгийн тойм бодлогууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">10. Мод ба Алгоритмууд</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false" aria-label="Toggle section: 10. Мод ба Алгоритмууд">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10.1 Мод (Trees)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10.2 Хайлтын мод (Search Trees)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10.3 Жинлэгдсэн мод (Weighted Trees)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10.4 Алгоритмын шинжилгээ (1-р хэсэг)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10.5 Алгоритмын шинжилгээ (2-р хэсэг)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10-р бүлгийн тойм бодлогууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#sec-permutations" id="toc-sec-permutations" class="nav-link active" data-scroll-target="#sec-permutations">Сэлгэмэл</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./6.html">Тоолох үндсэн аргууд</a></li><li class="breadcrumb-item"><a href="./6-2.html"><span class="chapter-title">Сэлгэмэл ба хэсэглэл</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-permutations-and-combinations" class="quarto-section-identifier"><span class="chapter-title">Сэлгэмэл ба хэсэглэл</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Олон тоолох бодлогыг бэхэлсэн олонлог объектоос зарим объектыг сонгох үйлдэл гэж үзэж болно. Зарим тохиолдолд объектуудыг сонгох дараалал чухал байдаг бол зарим тохиолдолд чухал биш байдаг. Эхний тохиолдлыг сэлгэмэл, харин хоёр дахь тохиолдлыг хэсэглэл зохицуулдаг.</p>
+<section id="sec-permutations" class="level3">
+<h3 class="anchored" data-anchor-id="sec-permutations">Сэлгэмэл</h3>
+<p>Объектуудын олонлогийн <strong>сэлгэмэл</strong> гэдэг нь тэдгээр объектуудын эрэмбэлэлт (дараалал) юм. Сэлгэмэл нь эрэмбэ дараалал чухал байх сонголтуудыг илэрхийлдэг.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.8 (Жагсаах)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>8 хүүхдийг зайрмаг авах эгнээнд хэдэн аргаар жагсааж болох вэ?</p>
+<p><strong>Бодолт.</strong> Мэдээж хүүхдүүдийн дараалал чухал, ялангуяа тэдэнд өөрсдөд нь! Эхний хүүхдийг сонгох 8 хүүхэд байна. Дараа нь хоёр дахь хүүхдийг сонгох 7 хүүхэд үлдэнэ. Дараа нь 6 үлдэх гэх мэт. Тиймээс хүүхдүүдийг эгнүүлэн жагсаах <span class="math display">\[8 \cdot 7 \cdot 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 8! = 40320\]</span> арга байна. <span class="math inline">\(\blacksquare\)</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.9 (Олонлогийн элементүүдийг жагсаах)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(S = \{a, b, c, d, e\}\)</span> олонлогийг компьютерт (жишээлбэл, Maple ашиглан) элементүүдийг нь угалзан хаалтан дотор ямар нэг дарааллаар жагсаан оруулдаг:</p>
+<pre class="text"><code>&gt; S := {b, a, c, e, d} ;</code></pre>
+<p>Ямар ч элементийг нэгээс илүү удаа бичихгүй гэж үзвэл үүнийг хэдэн аргаар хийж болох вэ?</p>
+<p><strong>Бодолт.</strong> <span class="math inline">\(S\)</span>-ийг оруулах <span class="math display">\[5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 5! = 120\]</span> арга байна. <span class="math inline">\(\blacksquare\)</span></p>
+</div>
+</div>
+<p>Өмнөх хоёр жишээнд гарсан факториалууд нь ерөнхий үр дүнг илтгэж байна.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Теорем 6.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n\)</span> ялгаатай зүйлийг дараалалд оруулах аргуудын тоо нь <span class="math inline">\(n!\)</span> байна.</p>
+</div>
+</div>
+<p>Олон бодлогод авч үзэж буй бүх олонлогийн объектуудыг дараалалд оруулах шаардлагагүй, зөвхөн дэд олонлогийг нь л эрэмбэлэх хэрэгтэй байдаг. Тиймээс эрэмбэлэх шаардлагатай жишээ бүр бүтэн факториалаар илэрхийлэгдэхгүй.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.10 (Ангийн дарга нар)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>30 сурагчтай ангиас ангийн дарга, дэд дарга, нярав нарыг хэдэн аргаар сонгож болох вэ? Сурагч бүр аль ч албан тушаалд сонгогдох эрхтэй бөгөөд нэг сурагч нэгээс илүү албан тушаалд сонгогдож болохгүй гэж үзье.</p>
+<p><strong>Бодолт.</strong> Сонгуулийн үр дүнг 3 урттай эрэмбэлэгдсэн жагсаалт гэж үзье: <span class="math display">\[\text{Дарга, Дэд дарга, Нярав}\]</span> Эхний албан тушаалыг нөхөх 30 арга, хоёр дахийг нь нөхөх 29 арга, эцэст нь сүүлийнхийг нөхөх 28 арга үлдэнэ. Иймд боломжит сонгуулийн үр дүн нийт <span class="math display">\[30 \cdot 29 \cdot 28 = 24360\]</span> байна. <span class="math inline">\(\blacksquare\)</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.11
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>6 ялгаатай цифрээс (0-ээс 9 хүртэл) бүрдэх хэдэн ялгаатай автомашины улсын дугаар байж болох вэ?</p>
+<p><strong>Бодолт.</strong> Аль ч цифр эхнийх нь байж болно. Дараа нь хоёр дахийг сонгох 9 цифр үлдэнэ. Гурав дахийг сонгох 8 сонголт үлдэх гэх мэт. Иймд ялгаатай цифртэй 6 оронтой улсын дугаар нийт <span class="math display">\[10 \cdot 9 \cdot 8 \cdot 7 \cdot 6 \cdot 5 = 151200\]</span> байна. <span class="math inline">\(\blacksquare\)</span></p>
+</div>
+</div>
+<p>Өмнөх хоёр жишээний тооцоолол нь дараах нэр томьёо болон тэмдэглэгээг оруулах үндэс болно.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n\)</span> хэмжээтэй олонлогоос <span class="math inline">\(k\)</span> объектын <strong>сэлгэмэл</strong> (гүйцэд бус сэлгэмэл) гэдэг нь <span class="math inline">\(n\)</span> объектоос авсан <span class="math inline">\(k\)</span> объектын эрэмбэлэгдсэн жагсаалтыг хэлнэ. <span class="math inline">\(n\)</span> объектоос <span class="math inline">\(k\)</span> объектоор авсан сэлгэмэлийн тоог <span class="math inline">\(P(n, k)\)</span> гэж тэмдэглэнэ.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.12
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв авч үзэж буй <span class="math inline">\(n = 5\)</span> объектын олонлог нь <span class="math inline">\(S = \{a, b, c, d, e\}\)</span> ба <span class="math inline">\(k = 3\)</span> бол <span class="math inline">\(S\)</span>-ээс 3 элементээр авсан боломжит бүх сэлгэмэлүүдийг <a href="#fig-6-4" class="quarto-xref">Зураг&nbsp;<span>32.1</span></a>-т жагсаав. Бид <span class="math inline">\(P(5, 3) = 60\)</span> болохыг харж байна.</p>
+<div id="fig-6-4" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-6-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><span class="math display">\[
+\begin{array}{cccccccccc}
+abc &amp; abd &amp; abe &amp; acd &amp; ace &amp; ade &amp; bcd &amp; bce &amp; bde &amp; cde \\
+acb &amp; adb &amp; aeb &amp; adc &amp; aec &amp; aed &amp; bdc &amp; bec &amp; bed &amp; ced \\
+bac &amp; bad &amp; bae &amp; cad &amp; cae &amp; dae &amp; cbd &amp; cbe &amp; dbe &amp; dce \\
+bca &amp; bda &amp; bea &amp; cda &amp; cea &amp; dea &amp; cdb &amp; ceb &amp; deb &amp; dec \\
+cab &amp; dab &amp; eab &amp; dac &amp; eac &amp; ead &amp; dbc &amp; ebc &amp; ebd &amp; ecd \\
+cba &amp; dba &amp; eba &amp; dca &amp; eca &amp; eda &amp; dcb &amp; ecb &amp; edb &amp; edc
+\end{array}
+\]</span> <span class="math inline">\(S = \{a, b, c, d, e\}\)</span>-ээс 3 хэмжээтэй авсан сэлгэмэлүүд</p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-6-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;32.1
+</figcaption>
+</figure>
+</div>
+<p>Жишээ 6.10-д бид <span class="math inline">\(P(30, 3) = 24360\)</span>-ийг бодсон. Жишээ 6.11 нь <span class="math inline">\(P(10, 6) = 151200\)</span> болохыг харуулсан. Эдгээр жишээнд ашигласан үндэслэлүүдийг хялбархан өргөтгөж <span class="math inline">\(P(n, k)\)</span>-ийн ерөнхий томьёог гарган авч болно.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Теорем 6.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n, k \in \mathbb{Z}\)</span> ба <span class="math inline">\(0 \leq k \leq n\)</span> байг. Тэгвэл <span class="math display">\[P(n, k) = n(n - 1) \cdots (n - k + 1) = \frac{n!}{(n - k)!}.\]</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.13
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[P(25, 5) = \frac{25!}{20!} = 25 \cdot 24 \cdot 23 \cdot 22 \cdot 21 = 6{,}375{,}600.\]</span> <span class="math inline">\(\blacksquare\)</span></p>
+</div>
+</div>
+<section id="sec-combinations" class="level3">
+<h3 class="anchored" data-anchor-id="sec-combinations">Хэсэглэл</h3>
+<p>Зарим тоолох бодлогод эрэмбэлэх шаардлага байдаг бол зарим нөхцөлд эрэмбэ дараалал чухал биш байдаг. Жишээлбэл, 1-р бүлэгт олонлогийн элементүүдийг ямар нэг тодорхой дарааллаар жагсаах шаардлагагүйг бид харсан.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n\)</span> хэмжээтэй олонлогоос <span class="math inline">\(k\)</span> элементийн <strong>хэсэглэл</strong> гэдэг нь <span class="math inline">\(k\)</span> хэмжээтэй дэд олонлогийг хэлнэ.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.14
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв авч үзэж буй <span class="math inline">\(n = 5\)</span> объектын олонлог нь <span class="math inline">\(S = \{a, b, c, d, e\}\)</span> ба <span class="math inline">\(k = 3\)</span> бол <span class="math inline">\(S\)</span>-ээс 3 элементээр авсан боломжит бүх хэсэглэлүүдийг <a href="#fig-6-5" class="quarto-xref">Зураг&nbsp;<span>32.2</span></a>-т жагсаав. 5 объектоос 3 объектоор авсан хэсэглэлийн тоо 10-тай тэнцүү болохыг бид харж байна.</p>
+<div id="fig-6-5" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-6-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><span class="math display">\[
+\begin{array}{ccccc}
+\{a, b, c\} &amp; \{a, b, d\} &amp; \{a, b, e\} &amp; \{a, c, d\} &amp; \{a, c, e\} \\
+\{a, d, e\} &amp; \{b, c, d\} &amp; \{b, c, e\} &amp; \{b, d, e\} &amp; \{c, d, e\}
+\end{array}
+\]</span> <span class="math inline">\(S = \{a, b, c, d, e\}\)</span>-ээс 3 хэмжээтэй авсан хэсэглэлүүд</p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-6-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;32.2
+</figcaption>
+</figure>
+</div>
+<p><span class="math inline">\(\blacksquare\)</span></p>
+</div>
+</div>
+<p>Дараагийн теорем нь хэсэглэлийн тоог илэрхийлэх тэмдэглэгээ бидэнд аль хэдийн байгааг харуулна.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Теорем 6.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n, k \in \mathbb{Z}\)</span> ба <span class="math inline">\(0 \leq k \leq n\)</span> байг. <span class="math inline">\(n\)</span> ялгаатай элементтэй олонлогийн <span class="math inline">\(k\)</span> хэмжээтэй дэд олонлогуудын тоо нь <span class="math display">\[\binom{n}{k} = \frac{n!}{k!(n - k)!}\]</span> биномын коэффициентээр өгөгдөнө. Өөрөөр хэлбэл, <span class="math inline">\(\binom{n}{k}\)</span> нь <span class="math inline">\(n\)</span> хэмжээтэй олонлогоос <span class="math inline">\(k\)</span> элементээр авсан хэсэглэлийн тоог тоолно.</p>
+</div>
+</div>
+<p>4.6-р хэсэгт бид <span class="math inline">\(\binom{n}{k}\)</span> биномын коэффициент нь Паскалийн гурвалжны <span class="math inline">\(n\)</span>-р мөрийн <span class="math inline">\(k\)</span>-р элемент бөгөөд Биномын теоремд <span class="math inline">\((a + b)^n\)</span>-ийн задлал дахь <span class="math inline">\(a^{n-k}b^k\)</span>-ийн коэффициент болж гардаг тул ийнхүү нэрлэгддэгийг үзсэн. Теорем 6.4-ийн улмаас <span class="math inline">\(\binom{n}{k}\)</span>-г «<span class="math inline">\(n\)</span>-ээс <span class="math inline">\(k\)</span>-г сонгох» гэж уншдаг. <span class="math inline">\(\binom{n}{k}\)</span> хэмжигдэхүүн нь <span class="math inline">\(n\)</span> зүйлээс <span class="math inline">\(k\)</span> зүйлийг сонгох аргуудын тоо юм. Теорем 6.4-ийн баталгааг энэ хэсгийн төгсгөлд өгнө. Түүнээс өмнө хэсэглэл оролцсон хэдэн энгийн жишээ авч үзье. Илүү олон жишээг 6.5-р хэсэгт судлах болно.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.15 (Оюутны зөвлөл)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>30 сурагчтай ангиас 3 сурагчийн бүрэлдэхүүнтэй оюутны зөвлөлийг хэдэн аргаар сонгож болох вэ (оюутны зөвлөлийн бүх 3 гишүүн ижил эрх мэдэлтэй гэж үзье)?</p>
+<p><strong>Бодолт.</strong> Оюутны зөвлөлийн 3 албан тушаал ижил тэгш гэж үзэж байгаа тул сонголтод эрэмбэ дараалал хамаарахгүй. Бид зүгээр л 30 сурагчийн олонлогоос 3 сурагчийн дэд олонлог сонгохыг хүсэж байна. Ийм сонголт хийх <span class="math display">\[\binom{30}{3} = 4060\]</span> арга байна. <span class="math inline">\(\blacksquare\)</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.16
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Яг <span class="math inline">\(k\)</span> ширхэг нэгтэй (<span class="math inline">\(0 \leq k \leq n\)</span>) <span class="math inline">\(n\)</span> урттай хоёртын тоо хэд байх вэ? (Эхэндээ тэгтэй байхыг зөвшөөрнө.)</p>
+<p><strong>Бодолт.</strong> Яг <span class="math inline">\(k\)</span> ширхэг нэгтэй хоёртын тоог <span class="math inline">\(n\)</span> байрлалын аль <span class="math inline">\(k\)</span> байрлалд нэгүүд байрлахыг зааснаар бүрэн тодорхойлж болно; үлдсэн <span class="math inline">\(n - k\)</span> байрлалд автоматаар тэгүүд байрлана. <span class="math inline">\(n\)</span> байрлалаас нэгүүд байрлах <span class="math inline">\(k\)</span> байрлалыг сонгох <span class="math display">\[\binom{n}{k}\]</span> арга байна. <span class="math inline">\(\blacksquare\)</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.17 (Тангарагтнуудыг сонгох)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Шүүх хуралд тангарагтнуудыг сонгох үед яллах болон өмгөөлөх талын хуульчид нэр дэвшигчдийн сангаас хүмүүсийг зөвшөөрөх эсвэл татгалзах боломжтой байдаг. Нэр дэвшигчдийн санд 18 эрэгтэй, 16 эмэгтэй байгаа гэж үзье. 5 эрэгтэй, 7 эмэгтэйгээс бүрдэх тангарагтны бүрэлдэхүүн хэдэн янз байж болох вэ?</p>
+<p><strong>Бодолт.</strong> Бид 18 эрэгтэйгийн олонлогоос 5 хэмжээтэй дэд олонлог, 16 эмэгтэйгийн олонлогоос 7 хэмжээтэй дэд олонлог сонгохыг хүсэж байна. Үржүүлэх зарчмаар ийм сонголт нийт <span class="math display">\[\binom{18}{5}\binom{16}{7} = 8568 \cdot 11440 = 98{,}017{,}920\]</span> байна. <span class="math inline">\(\blacksquare\)</span></p>
+</div>
+</div>
+<p>Бодлогууд зөвхөн сэлгэмэл эсвэл зөвхөн хэсэглэлээс дангаараа бүрдэх албагүй.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.18
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Яг 2 цифр нь ижил байх 6 оронтой (0-ээс 9 хүртэл) автомашины улсын дугаар хэд байж болох вэ?</p>
+<p><strong>Бодолт.</strong> Эдгээр улсын дугаарыг давтагдсан цифрийн утга болон байрлалууд, мөн үлдсэн ялгаатай цифрүүдийн эрэмбэлэгдсэн жагсаалтаар тодорхойлж болно. Давтагдах цифрийг сонгох 10 цифр байна. Давтагдсан цифр байрлах хоёр байрлалыг сонгох <span class="math inline">\(\binom{6}{2}\)</span> арга байна. Дараа нь үлдсэн 4 байрлалыг ялгаатай цифрүүдээр дүүргэх <span class="math inline">\(P(9, 4)\)</span> арга байна. Үржүүлэх зарчмаар яг 2 цифр нь ижил 6 оронтой улсын дугаар нийт <span class="math display">\[10 \cdot \binom{6}{2} \cdot P(9, 4) = 453{,}600\]</span> байна. <span class="math inline">\(\blacksquare\)</span></p>
+</div>
+</div>
+<p>Жишээ 6.18-ийн бодолт нь хооронд нь үржүүлж буй үржигдэхүүнүүд авч үзэж буй дарааллын элементүүдтэй үргэлж нэгээс нэгт харгалзаанд байх албагүйг харуулж байна. Эхний хоёр үржигдэхүүн болох <span class="math inline">\(10\)</span> ба <span class="math inline">\(\binom{6}{2}\)</span> нь улсын дугаарт хоёр цифрийг байрлуулахад харгалзаж байгаа ч тэдгээрийн аль нь ч дангаараа аль нэг ганц цифрийн байрлалд харгалзахгүй.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.19 (Postnet код)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>АНУ-ын Шуудангийн алба нь албан бичгийн дугтуй, хариу хуудас дээрх ZIP + 4 кодыг <a href="#tbl-6-1" class="quarto-xref">Хүснэгт&nbsp;<span>32.1</span></a>-д харуулсан цифрээс код руу хөрвүүлэх хүснэгтийг ашиглан кодчилдог. <strong>Postnet код</strong>-д цифр бүр нь яг 2 урт (ба 3 богино) зурааснаас бүрдэх 5 зураасны дарааллаар кодчилогддог. Ийм дараалал <span class="math inline">\(\binom{5}{2}\)</span> ширхэг, харин цифр 10 ширхэг байдаг тул <span class="math inline">\(\binom{5}{2} = 10\)</span> байх баримт нь энэ системийн үндэс болдог! Жишээлбэл, Виржиниа мужийн Ричмонд дахь Capital One-ийн <code>23286-9291</code> кодын Postnet код нь:</p>
+<div id="fig-exm-6-19" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-exm-6-19-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/exm-6-19-postnet.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-exm-6-19-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;32.3: 23286-9291 кодын Postnet код
+</figcaption>
+</figure>
+</div>
+<p>Бүх цифрийн нийлбэр 10-т хуваагддаг байхын тулд ZIP + 4 кодын төгсгөлд хяналтын цифр (энэ тохиолдолд 8) нэмдэг. Мөн кодын хоёр үзүүрийг тэмдэглэхийн тулд урт хамгаалалтын зурааснууд нэмдэг.</p>
+<div id="tbl-6-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-6-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Хүснэгт&nbsp;32.1: Postnet кодын хөрвүүлэлт (<code>|</code> — урт зураас, <code>.</code> — богино зураас)
+</figcaption>
+<div aria-describedby="tbl-6-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Цифр</th>
+<th style="text-align: center;">Код</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><code>\|\|...</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><code>...\|\|</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><code>..\|.\|</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><code>..\|\|.</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><code>.\|..\|</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><code>.\|.\|.</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;"><code>.\|\|..</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;"><code>\|...\|</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;"><code>\|..\|.</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;"><code>\|.\|..</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><span class="math inline">\(\blacksquare\)</span></p>
+</div>
+</div>
+<p>Таних дугаарууд болон хяналтын цифрүүдийг 3.2-р хэсэгт танилцуулсан билээ.</p>
+</section>
+<section id="sec-permutations-vs-combinations" class="level3">
+<h3 class="anchored" data-anchor-id="sec-permutations-vs-combinations">Сэлгэмэл ба хэсэглэлийн ялгаа</h3>
+<p>Сэлгэмэл шаардах болон хэсэглэл шаардах нөхцөл байдлуудыг ялгаж салгах нь чухал. Жишээлбэл, бид 52 ялгаатай хөзөртэй багцаас 2 хөзөр сонгохыг хүсэж байна гэж бодъё. Энэ бодлогын түгээмэл буруу шинжилгээ нь <span class="math display">\[52 \cdot 51 = P(52, 2) = 2652\]</span> боломжит 2 хөзрийн гар байна гэж үздэг. Үндэслэл нь эхний хөзрийг сонгох 52, хоёр дахь хөзрийг сонгох 51 сонголт үлдэнэ гэдэг. Гэвч энэ үндэслэлд хөзрүүдийн дараалал чухал гэж үзсэн байна. Жишээлбэл, <span class="math inline">\(3\heartsuit, 8\clubsuit\)</span> болон <span class="math inline">\(8\clubsuit, 3\heartsuit\)</span> сонголтуудыг ялгаатай гэж тоолсон. Хэрэв зөвхөн ямар 2 хөзөр гарч ирсэн нь чухал бол багцаас 2 хөзөр сонгох <span class="math display">\[\binom{52}{2} = 1326\]</span> арга байна. Бидний тоолж буй зүйл бол хэн нэгэн тэдгээр хөзрийг хэрхэн авч байгаа үйл явц (эхлээд нэгийг, дараа нь нөгөөг) биш, харин хүссэн үр дүн (2 хөзрийн олонлог) юм.</p>
+</section>
+<section id="sec-proof-of-theorem-6-4" class="level3">
+<h3 class="anchored" data-anchor-id="sec-proof-of-theorem-6-4">Теорем 6.4-ийн баталгаа</h3>
+<p>Энд хялбар байх үүднээс <span class="math inline">\(n\)</span> хэмжээтэй олонлогоос <span class="math inline">\(k\)</span> элементээр авсан хэсэглэлийн тоог <span class="math inline">\(C(n, k)\)</span> гэж тэмдэглэе. Бидний зорилго бол <span class="math inline">\(C(n, k) = \frac{P(n, k)}{k!}\)</span> болохыг харуулах явдал юм. Үүнийг <span class="math inline">\(P(n, k)\)</span>-аар тоологдох сэлгэмэлүүдийг <span class="math inline">\(C(n, k)\)</span>-аар тоологдох хэсэглэлүүдтэй холбох замаар гүйцэтгэнэ. Ерөнхий баталгаа өгөхийн өмнө тодорхой нэг жишээг бодох нь тустай.</p>
+<p><span class="math inline">\(n = 5\)</span>, <span class="math inline">\(k = 3\)</span> бөгөөд 5 элементтэй олонлог нь <span class="math inline">\(S = \{a, b, c, d, e\}\)</span> байх тохиолдлыг авч үзье. <span class="math inline">\(S\)</span>-ээс 3 элементээр авсан <span class="math inline">\(P(5, 3) = 60\)</span> сэлгэмэлийг <a href="#fig-6-4" class="quarto-xref">Зураг&nbsp;<span>32.1</span></a>-т, <span class="math inline">\(C(5, 3) = 10\)</span> хэсэглэлийг <a href="#fig-6-5" class="quarto-xref">Зураг&nbsp;<span>32.2</span></a>-т жагсаасан. Хэсэглэлээс сэлгэмэл нь хамаагүй олон байгаа нь тодорхой. Үнэндээ нэг ижил хэсэглэлд харгалзах ялгаатай сэлгэмэлүүд байна. Жишээлбэл, <a href="#fig-6-4" class="quarto-xref">Зураг&nbsp;<span>32.1</span></a>-ийн эхний багана дахь бүх сэлгэмэлүүд <span class="math inline">\(\{a, b, c\}\)</span> хэсэглэлд харгалзана. Ерөнхийдөө нэг ижил хэсэглэлд харгалзах сэлгэмэлүүдийг нэгтгэн бүлэглэж болно. <a href="#fig-6-4" class="quarto-xref">Зураг&nbsp;<span>32.1</span></a>-т эдгээр бүлгүүд нь баганууд юм. Багана бүр нь түүнд агуулагдах 3 элементийн <span class="math inline">\(3! = 6\)</span> ялгаатай эрэмбэлэлтийг жагсаасан байна. Бүлэг бүр 6 хэмжээтэй тул бүлгүүдийн (хэсэглэлүүдийн) тоо нь <span class="math inline">\(\frac{60}{6} = 10\)</span> байх ёстой. Өөрөөр хэлбэл, <span class="math inline">\(C(5, 3) = \frac{P(5, 3)}{3!}\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><strong>Теорем 6.4-ийн баталгаа.</strong> <span class="math inline">\(S = \{a_1, a_2, \ldots, a_n\}\)</span> нь <span class="math inline">\(n\)</span> хэмжээтэй олонлог байг. <span class="math inline">\(S\)</span>-ээс <span class="math inline">\(k\)</span> хэмжээтэй авсан бүх сэлгэмэлийн жагсаалт <span class="math inline">\(P(n, k)\)</span> хэмжээтэй байна. Энэ жагсаалт дахь <span class="math inline">\(a_{i_1} a_{i_2} \cdots a_{i_k}\)</span> сэлгэмэл бүр <span class="math inline">\(k\)</span> хэмжээтэй <span class="math inline">\(\{a_{i_1}, a_{i_2}, \ldots, a_{i_k}\}\)</span> хэсэглэлд харгалзана. Нэг ижил хэсэглэлд харгалзах бүх сэлгэмэлүүдийг нэг бүлэгт нэгтгэе. Ингэж гарган авсан бүлгүүдийн тоо нь <span class="math inline">\(C(n, k)\)</span> хэсэглэлийн тоо болно.</p>
+<p><span class="math inline">\(a_{i_1} a_{i_2} \cdots a_{i_k}\)</span> ба <span class="math inline">\(a_{j_1} a_{j_2} \cdots a_{j_k}\)</span> хоёр сэлгэмэл нь зөвхөн <span class="math inline">\(a_{j_1} a_{j_2} \cdots a_{j_k}\)</span> нь <span class="math inline">\(a_{i_1} a_{i_2} \cdots a_{i_k}\)</span>-ийн эрэмбэлэлт байх үед л нэг ижил хэсэглэлд харгалзана. <span class="math inline">\(\{a_{i_1}, a_{i_2}, \ldots, a_{i_k}\}\)</span>-ийн <span class="math inline">\(k!\)</span> эрэмбэлэлт байдаг тул бүлэг бүр <span class="math inline">\(k!\)</span> хэмжээтэй байна. Иймд бүлгүүдийн тоо нь <span class="math inline">\(\frac{P(n, k)}{k!}\)</span> байх ёстой. Өөрөөр хэлбэл, <span class="math inline">\(C(n, k) = \frac{P(n, k)}{k!}\)</span>.</p>
+</div>
+</section>
+<section id="sec-exercises-6-2" class="level3">
+<h3 class="anchored" data-anchor-id="sec-exercises-6-2">6.2-р хэсгийн дасгалууд</h3>
+<ol type="1">
+<li><p>4 ам бүлтэй гэр бүл зураг авахуулахаар нэг эгнээнд хэдэн аргаар зогсож болох вэ?</p></li>
+<li><p>Тайрон Экке, Сима Хан, Кэрол Мастерс нар программ хангамжийн компанид программистын ажилд орохоор өргөдөл гаргажээ. Хүний нөөцийн захирал сонгон шалгаруулах хорооноос эдгээр нэр дэвшигчдийг эрэмбэлэхийг хүссэн бөгөөд тэнцүүлэхийг зөвшөөрөхгүй. Хэдэн ялгаатай эрэмбэлэлт байж болох вэ?</p></li>
+<li><p>Анна, Билли, Эрика, Глен, Сэм, Тэмми нар батут дээр ээлжлэн үсэрнэ. Хэрэв хүүхэд бүр нэг удаа үсрэх бол эдгээр хүүхдүүдийн хэдэн ялгаатай дараалал байж болох вэ?</p></li>
+<li><p>Энгийн хөзрийн багц 52 ялгаатай хөзрөөс бүрдэнэ. Тоглоом эхлэхийн өмнө хөзрүүдийг үл мэдэгдэх дараалалд оруулахын тулд хольдог. Хөзрүүдийг эрэмбэлэх хэдэн арга байдаг вэ?</p></li>
+<li><p>Кино шүүмжлэгч өнгөрсөн жилд гарсан 200 киноноос шилдэг 10 киноны жагсаалтыг (1-ээс 10 хүртэл эрэмбэлсэн) хэдэн аргаар гаргаж болох вэ?</p></li>
+<li><p>40 өрхтэй хороолол долоо хоногийн үдэш бүр нэг өрх сайн дураараа хорооллын харуул хамгаалалтын хөтөлбөрийг хариуцахаар тохиролцжээ. Долоо хоногийн хуваарийг хэдэн аргаар гаргаж болох вэ?</p></li>
+<li><p><span class="math inline">\(P(20, 4)\)</span>-ийг бод.</p></li>
+<li><p><span class="math inline">\(P(15, 6)\)</span>-г бод.</p></li>
+<li><p>Олимпын 100 метрийн гүйлтийн шигшээ уралдаанд 3 медальтан тодордог. Хэрэв шигшээд 8 тамирчин шалгарсан бол алт, мөнгө, хүрэл медалийг хэдэн аргаар хуваарилж болох вэ? (Тэнцэх тохиолдол гарахгүй гэж үзье.)</p></li>
+<li><p>АНУ <span class="math inline">\(4 \times 100\)</span> метрийн буухиа уралдаанд оролцоход бэлэн 5 эмэгтэй тамирчинтай багтай. Эдгээр эмэгтэйчүүдээс 4-ийнх нь гүйх дарааллыг хэдэн аргаар сонгож болох вэ?</p></li>
+<li><p><span class="math inline">\(\binom{20}{4}\)</span>-ийг бод.</p></li>
+<li><p><span class="math inline">\(\binom{15}{6}\)</span>-г бод.</p></li>
+<li><p>Зам тээврийн осол гаргаад зугтсан машиныг гэрч сайн харж чадаагүй. Гэвч улсын дугаар нь 6 үсгээс (A-аас Z хүртэл) бүрдсэн бөгөөд яг гурван A үсэгтэй байсныг анзаарчээ. Гэрчийн тайлбарт тохирох хэдэн боломжит улсын дугаар байх вэ?</p></li>
+<li><p>Нэгэн мужийн улсын дугаар нь 4 үсэг (A-аас Z хүртэл) болон түүний дараах 4 цифрээс бүрддэг. Хоёр 7-той дугаар нь эзэмшигчээ нууц тагнуулч гэдгийг илтгэдэг гэсэн цуу яриа тархжээ. 4 үсэг, 4 цифрээс бүрдэх бөгөөд яг хоёр 7-той боломжит улсын дугааруудын тоог ол.</p></li>
+<li><p>Яг 5 ширхэг хоёртой 10 урттай арван зургаатын (16 суурьтай) тоо хэд байх вэ? (Эхэндээ тэгтэй байхыг зөвшөөрнө.)</p></li>
+<li><p>Дараалсан 5 ширхэг хоёртой бөгөөд өөр хоёр агуулаагүй 10 урттай наймтын (8 суурьтай) тоо хэд байх вэ? (Эхэндээ тэгтэй байхыг зөвшөөрнө.)</p></li>
+<li><p>Уутанд 8 алтан, 10 мөнгөн, 20 хүрэл зоос байгаа бөгөөд аль ч хоёр зоос ижил хэмжээтэй биш. Хэрэв 38 зоосны аль ч хоёрыг хооронд нь ялгаж чаддаг бол төрөл бүрээс 2 зоос хэдэн аргаар сонгож болох вэ?</p></li>
+<li><p>ДНХ-ийн гинж нь азотлог сууриудын дарааллаас бүрдэнэ. Тус бүр нь цитозин, гуанин, тимин, эсвэл аденин байна. 12 урттай, азотлог суурь бүрээс 3 ширхэг агуулсан боломжит гинж хэд байх вэ?</p></li>
+<li><p>Уутанд 8 хар, 6 цагаан бөмбөг байна. Уутнаас 3 хар, 2 цагаан бөмбөг хэдэн аргаар сонгож болох вэ? (Бөмбөгнүүд өнгөнөөсөө гадна хоорондоо ялгагдах тул аль 3 хар бөмбөгийг сонгосон нь чухал, харин сонгосон дараалал нь чухал биш гэж үзье.)</p></li>
+<li><p>Компьютерийн тоглоомын компани 10 программист, 6 график мэргэжилтэн, 3 бүтээлч дизайнертай. Шинэ төсөл дээр ажиллах 4 программист, 2 график мэргэжилтэн, 1 бүтээлч дизайнерын бүрэлдэхүүнтэй багийг хэдэн аргаар сонгож болох вэ?</p></li>
+<li><p>Машинд явж байсан хүүхэд цагаан толгойн дарааллаар байрласан 6 ялгаатай үсгээс (A-аас Z хүртэл) бүрдэх улсын дугаар анзаарчээ. Ийм улсын дугаар хэд байж болох вэ? (<em>Зөвлөмж:</em> 6 үсгийн <em>олонлог</em> нь дугаарыг тодорхойлно.)</p></li>
+<li><p>Цифрүүд нь эрс буурах дарааллаар байрласан 4 оронтой (аравтын тооллын) тоо хэд байх вэ?</p></li>
+<li><p>NBA-ийн баг 12 тоглогчтой бөгөөд нэгэн зэрэг яг 5 тоглогч талбайд тоглодог. Тоглолт бүрийн өмнө дасгалжуулагч гарааны 5 тоглогчийг сонгох ёстой. Өгөгдсөн нөхцөлүүдэд үндэслэн гарааны 5 тоглогчийг сонгох аргуудын тоог ол:</p>
+<ol type="a">
+<li>Тоглогчийн байрлалаас үл хамааран сонгох.</li>
+<li>Баг нь 3 төвийн тоглогч, 5 хамгаалагч, 4 довтлогчоос бүрдэнэ. Өрсөлдөгчтэйгөө тааруулахын тулд гарааны 5 нь 1 төвийн тоглогч, 2 хамгаалагч, 2 довтлогчоос бүрдэх ёстой.</li>
+</ol></li>
+<li><p>Жорж өдөрт 9 ширхэг жимс идэх хатуу дэглэм барьдаг. Ээжийндээ очсон нэгэн өдөр жимсний сагсанд 10 алим, 8 жүрж, 6 гадил байжээ. Гэвч эдгээр 24 жимс тус бүр нь боловсролт, хэмжээ, өнгөний хувьд өөрийн гэсэн онцлогтой.</p>
+<ol type="a">
+<li>Жорж өдрийн дэглэмээ барихын тулд энэ сагснаас 9 жимсийг хэдэн аргаар сонгож болох вэ?</li>
+<li>Хэрэв тэр 4 алим, 2 жүрж, 3 гадил сонгохыг хүсвэл хэдэн аргаар сонгож болох вэ?</li>
+</ol></li>
+<li><p>Яг 2 тэг ба 2 нэг агуулсан 8 оронтой арван зургаатын дараалал хэд байх вэ?</p></li>
+<li><p>Судлаач яг 1 гуанин, 2 аденин азотлог суурь агуулсан 6 урттай ДНХ-ийн гинжийг судалж байна. Ийм ДНХ-ийн гинж хэд байж болох вэ? (ДНХ-ийн тайлбарыг 18-р дасгалаас харна уу.)</p></li>
+<li><p>Яг 4 тэг агуулсан бөгөөд өөр ямар ч давталтгүй 10 оронтой наймтын дараалал хэд байх вэ?</p></li>
+<li><p>4 тэг ба 4 нэг агуулсан 8 оронтой арван зургаатын дараалал хэд байх вэ?</p></li>
+<li><p>БИНГО (BINGO)-ийн карт нь 5 мөр, 5 баганатай бөгөөд баганууд нь B, I, N, G, O үсгүүдээр нэрлэгдэнэ. N баганын гурав дахь нүд нь чөлөөт нүд (тоо агуулаагүй) бөгөөд тоглоом эхлэхээс өмнө тоглогч тэнд чипээ тавьдаг. Эхний багана 1-ээс 15, хоёр дахь багана 16-аас 30, …, сүүлийн багана 61-ээс 75 хүртэлх тоонуудыг агуулна. БИНГО тоглоомд аль нэг карт мөр, багана, эсвэл диагональ дагуу 5 дараалтал B12, N37 гэх мэт үсэг, тооны хослолуудыг дууддаг.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">B</th>
+<th style="text-align: center;">I</th>
+<th style="text-align: center;">N</th>
+<th style="text-align: center;">G</th>
+<th style="text-align: center;">O</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">33</td>
+<td style="text-align: center;">54</td>
+<td style="text-align: center;">70</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">31</td>
+<td style="text-align: center;">47</td>
+<td style="text-align: center;">65</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;"><span class="math inline">\(\star\)</span></td>
+<td style="text-align: center;">53</td>
+<td style="text-align: center;">67</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">29</td>
+<td style="text-align: center;">43</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">62</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">39</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">71</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Нийт хэдэн ялгаатай БИНГО карт байж болох вэ?</li>
+<li>Хэдэн ялгаатай карт нэгэн зэрэг БИНГО болж чадах вэ:
+<ol type="i">
+<li>хэрэв энэ нь B, I, G, эсвэл O баганад тохиолдвол?</li>
+<li>хэрэв энэ нь N баганад тохиолдвол?</li>
+</ol></li>
+</ol></li>
+<li><p>Дартсын самбар нь тодорхой дарааллаар 1-ээс 20 хүртэл дугаарлагдсан 20 тэнцүү секторт хуваагдсан тойрог юм. Дартсын самбарыг үргэлж 20 тоотой сектор нь хамгийн дээд талд байхаар байрлуулдаг.</p>
+<div id="fig-ex-6-2-30" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ex-6-2-30-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/ex-6-2-30.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-6-2-30-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;32.4: Дартсын самбар
+</figcaption>
+</figure>
+</div>
+<ol type="a">
+<li>Хэдэн ялгаатай дартсын самбар байж болох вэ?</li>
+<li>Хэрэв 20 тоо хамгийн дээд талд байх хязгаарлалтыг авч хаявал хэд болох вэ? (Хамгийн дээд болон доод тоонуудыг оноход хамгийн хялбар байдаг тул энэ нь тоглоомыг өөрчлөх болно.)</li>
+</ol></li>
+</ol>
+<p><strong>Эрэмбэлэгдсэн шоо.</strong> <em>31–36-р дасгалд энгийн (6 талт) шоог 5 удаа хаяж, гарсан 5 тоон үр дүнгийн дарааллыг тэмдэглэх үйлдлийг авч үзье. Тохиолдол бүрд өгөгдсөн нөхцөлийг хангах боломжит дарааллын тоог ол.</em></p>
+<ol start="31" type="1">
+<li>Давталтгүй.</li>
+<li>Өсөх дарааллаар.</li>
+<li>Яг 2 зургаатай.</li>
+<li>3 хоёр ба 2 дөрөвтэй.</li>
+<li>Нэг тооноос 3, өөр нэг тооноос 2.</li>
+<li>Нийлбэр нь 6.</li>
+</ol>
+<p><strong>Эрэмбэгүй шоо.</strong> <em>37–42-р дасгалд 4 шоо хаяж, гарсан 4 тоог тэмдэглэх үйлдлийг авч үзье. Шоонууд хоорондоо ижил бөгөөд эрэмбэ дараалалгүй гэж үзнэ. Тохиолдол бүрд өгөгдсөн нөхцөлийг хангах боломжит үр дүнгийн тоог ол.</em></p>
+<ol start="37" type="1">
+<li>Дөрвөн дараалсан тоо (жишээлбэл, 2, 3, 4, 5).</li>
+<li>Гурав ижил (дөрөв ижил биш).</li>
+<li>Дөрвөн ялгаатай тоо.</li>
+<li>2 зургаа ба өөр 2 ялгаатай утга.</li>
+<li>Нэг хос ба өөр 2 ялгаатай утга.</li>
+<li>Хоёр хос (дөрөв ижил биш).</li>
+</ol>
+<p><em>43–46-р дасгал нь Жишээ 6.19-д тайлбарласан АНУ-ын Шуудангийн албаны ашигладаг Postnet кодод хамаарна. <a href="#tbl-6-1" class="quarto-xref">Хүснэгт&nbsp;<span>32.1</span></a>-ийг харна уу.</em></p>
+<ol start="43" type="1">
+<li><p>Мэрилэнд мужийн Линтикум дахь INFORMS (Үйлдлийн судалгаа ба менежментийн шинжлэх ухааны хүрээлэн)-ийн дараах Postnet кодыг ашиглан ZIP + 4 кодыг нь ол:</p>
+<div id="fig-ex-6-2-43" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ex-6-2-43-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/ex-6-2-43.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-6-2-43-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;32.5: INFORMS-ийн Postnet код
+</figcaption>
+</figure>
+</div></li>
+<li><p>Вашингтон хот дахь MAA (Америкийн Математикийн Холбоо)-ийн Postnet код нь дараах байдалтай:</p>
+<div id="fig-ex-6-2-44" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ex-6-2-44-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/ex-6-2-44.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex-6-2-44-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;32.6: MAA-ийн Postnet код
+</figcaption>
+</figure>
+</div>
+<p>Иймд MAA-ийн ZIP + 4 код юу вэ?</p></li>
+<li><p>Бид арван зургаатын тоонуудыг кодчилохын тулд цифр бүрд тогтмол тооны урт, богино зураас ашигладаг Postnet код бүтээхийг хүсэж байна гэж үзье.</p>
+<ol type="a">
+<li>* Боломжит бүх арван зургаатын цифрийг кодчилох боломжийг олгох хамгийн бага тогтмол зураасны тоо хэд вэ?</li>
+<li>Цифр бүрд хэдэн урт зураас ашиглах вэ?</li>
+</ol></li>
+<li><p>Аравтын цифрүүдэд зориулсан Postnet кодод цифр бүр ижил тооны зураас ашигладаг. Харин одоо урт зураасны тоо цифрээс цифрт өөрчлөгдөж болно гэж үзье.</p>
+<ol type="a">
+<li>* Боломжит бүх аравтын цифрийг кодчилох боломжийг олгох хамгийн бага тогтмол зураасны тоо хэд вэ?</li>
+<li><ol type="a">
+<li>хэсэгт олсон зураасны тоог ашиглан зөвхөн хоёр өөр тооны урт зураастайгаар үүнийг хийж болох уу? Хэрхэн?</li>
+</ol></li>
+</ol></li>
+<li><p>2005 оны Кентаки Дерби морин уралдаанд бооцоо тавьсан нэгэн гэр бүл <span class="math inline">\(\$854{,}253\)</span>-ын үнэ бүхий <em>superfecta</em> хожжээ. Өөрөөр хэлбэл, тэд барианд орсон эхний дөрвөн морийг яг зөв дарааллаар нь таасан байна. Тэдний ашигласан стратеги нь уралдааны 20 мориноос 6 морь сонгож, «6 морины <span class="math inline">\(\$1\)</span>-ын superfecta box» худалдан авах байв. Өөрөөр хэлбэл, тэд зөвхөн сонгосон 6 морио ашиглан эхний дөрвөн байрт орох боломжит бүх дараалал тус бүр дээр <span class="math inline">\(\$1\)</span> бооцоо тавьсан.</p>
+<ol type="a">
+<li>Тэд нийт хэдэн долларын бооцоо тавьсан бэ?</li>
+<li>Бүх 20 мориноос эхний дөрвөн байрт орох боломжит бүх дараалал дээр бооцоо тавихад хэдэн доллар шаардагдах байсан бэ?</li>
+<li>* (b) хэсэг дэх стратеги яагаад сайн сонголт биш байж болох вэ?</li>
+</ol></li>
+<li><p>Нохойн уралдаанд <em>quiniela</em> (эсвэл <em>quinella</em>) бооцоо гэдэг нь барианы шугамыг хамгийн түрүүнд давсан эхний хоёр нохойг таах бооцоо юм. Гэвч тэдний барианд орох дараалал хамаарахгүй. Дурын <span class="math inline">\(n\)</span> нохойн хувьд «<span class="math inline">\(n\)</span> нохойн <span class="math inline">\(\$2\)</span>-ын quiniela box» гэдэг нь <span class="math inline">\(n\)</span> нохойн олонлогоос боломжит хос бүр дээр тус бүр <span class="math inline">\(\$2\)</span> бооцоо тавихыг хэлнэ.</p>
+<ol type="a">
+<li>5 нохойн <span class="math inline">\(\$2\)</span>-ын quiniela box худалдан авахад хэдэн доллар шаардагдах вэ?</li>
+<li>* Хэрэв уралдаанд 14 нохой оролцож байгаа бол <span class="math inline">\(\$2\)</span>-ын бооцоонуудын аль нэгээр нь quiniela хожихыг баталгаажуулахын тулд хэдэн доллар шаардагдах вэ?</li>
+</ol></li>
+</ol>
+
+
+</section>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./6-1.html" class="pagination-link" aria-label="Үржүүлэх зарчим">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Үржүүлэх зарчим</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./6-3.html" class="pagination-link" aria-label="Нэмэх ба хасах зарчим">
+        <span class="nav-page-text"><span class="chapter-title">Нэмэх ба хасах зарчим</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
