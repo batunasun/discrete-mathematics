@@ -65,25 +65,25 @@ book:
         #- 5-6.qmd
         #- 5-7.qmd
 
-    - part: 6.qmd
-      chapters:
-        - 6-1.qmd
-        - 6-2.qmd
-        - 6-3.qmd
-        - 6-4.qmd
-        - 6-5.qmd
-        - 6-6.qmd
-        - 6-7.qmd
+    #- part: 6.qmd
+     # chapters:
+      #  - 6-1.qmd
+       # - 6-2.qmd
+        #- 6-3.qmd
+        #- 6-4.qmd
+        #- 6-5.qmd
+        #- 6-6.qmd
+        #- 6-7.qmd
 
-    - part: 7.qmd
-      chapters:
-        - 7-1.qmd
-        - 7-2.qmd
-        - 7-3.qmd
-        - 7-4.qmd
-        - 7-5.qmd
-        - 7-6.qmd
-        - 7-7.qmd
+    #- part: 7.qmd
+     # chapters:
+      #  - 7-1.qmd
+       # - 7-2.qmd
+       # - 7-3.qmd
+       # - 7-4.qmd
+       # - 7-5.qmd
+       # - 7-6.qmd
+       # - 7-7.qmd
 
     - part: 8.qmd
       chapters:
