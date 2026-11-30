@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Функцийн үндэс – Дискрет математик</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./5-4.html" rel="next">
+<link href="./5-2.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d14af16a35f3cdaa8d6ce3ac0d3af3ea.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-657de00f70d89a0950c4405ab51d2872.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d14af16a35f3cdaa8d6ce3ac0d3af3ea.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./5.html">Харьцаа</a></li><li class="breadcrumb-item"><a href="./5-3.html"><span class="chapter-title">Функцийн үндэс</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/must-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Дискрет математик</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">0.Тоонуудыг дүрслэх нь</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1. Хэллэг ба Олонлог</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="Toggle section: 1. Хэллэг ба Олонлог">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1.1 Өгүүлбэрийн хэлбэр ба логик квивалентууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1.5 Хүчинтэй аргументууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2. Энгийн баталгааны арга</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: 2. Энгийн баталгааны арга">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2.1 Шууд үзүүлэх арга (Direct Demonstration)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2.2 Ерөнхий үзүүлэх арга (1-р хэсэг) (General Demonstration (Part 1))</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2.3 Ерөнхий баталгаажуулалт (2-р хэсэг)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2.4 Шууд бус аргументууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2.5 Тохиолдолд хуваах (Splitting into Cases)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2-р бүлгийн бодлого</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3. Тооны онолын үндэс</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: 3. Тооны онолын үндэс">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3.1. Хуваагчид</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3.2. Бүрэн эрэмбэлэгдэх зарчмын мөрдөлгөөнүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3.3. Евклидийн алгоритм ба лемм</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3.4. Рационал тоонууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3.5. Иррационал тоонууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3.6. Модулийн арифметик (Modular Arithmetic)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3-р бүлгийн тойм бодлогууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4. Бүхэл тоон индек</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: 4. Бүхэл тоон индек">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4.1 Дараалал, Индексжүүлэлт, ба Рекурс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4.2 Сигма тэмдэглэгээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4.3 Математик индукц, танилцуулга</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4.4 Индукц ба Нийлбэрүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4.5 Хүчтэй индукц</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4.6 Биномын теорем</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4-р бүлгийн бодлого</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Харьцаа</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Харьцаа">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ерөнхий харьцаа</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Олонлог дээрх тусгай харьцаанууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-3.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Функцийн үндэс</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Тусгай функцүүд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Олонлогийн ерөнхий байгуулалтууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Олонлогийн чадал</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5-р бүлгийн бататгах бодлогууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">8. Графын онол</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: 8. Графын онол">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8.1.Сэдэл ба Оршил</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8.2. Матриц ба тусгай графууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8.3 Изоморфизм</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8.4 Инвариантууд</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8.5 Чиглэгдсэн графууд ба Марковын гинжин хэлхээ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8-р бүлгийн бодлого</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">9. Графын шинж чанарууд</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: 9. Графын шинж чанарууд">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9.1 Холбоост чанар (Connectivity)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9.2 Эйлерийн цикл (Euler Circuits)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9.3 Гамильтоны цикл (Hamiltonian Cycles)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9.4 Хавтгай граф (Planar Graphs)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9.5 Өнгөний тоо (Chromatic Number)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9-р бүлгийн тойм бодлогууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">10. Мод ба Алгоритмууд</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: 10. Мод ба Алгоритмууд">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10.1 Мод (Trees)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10.2 Хайлтын мод (Search Trees)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10.3 Жинлэгдсэн мод (Weighted Trees)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10.4 Алгоритмын шинжилгээ (1-р хэсэг)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10.5 Алгоритмын шинжилгээ (2-р хэсэг)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10-р бүлгийн тойм бодлогууд</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#sec-composing-functions" id="toc-sec-composing-functions" class="nav-link active" data-scroll-target="#sec-composing-functions">Функцийн давхарлал (Композиц)</a></li>
+  <li><a href="#sec-focusing-on-real-functions" id="toc-sec-focusing-on-real-functions" class="nav-link" data-scroll-target="#sec-focusing-on-real-functions">Бодит функцүүд</a></li>
+  <li><a href="#sec-exercises-5-3" id="toc-sec-exercises-5-3" class="nav-link" data-scroll-target="#sec-exercises-5-3">5.3-р хэсгийн дасгалууд</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./5.html">Харьцаа</a></li><li class="breadcrumb-item"><a href="./5-3.html"><span class="chapter-title">Функцийн үндэс</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-basics-of-functions" class="quarto-section-identifier"><span class="chapter-title">Функцийн үндэс</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Ихэнх анхан шатны математикийн номууд функцийн албан бус тодорхойлолтыг ашигладаг. Тэдгээр номд <span class="math inline">\(X\)</span> олонлогоос <span class="math inline">\(Y\)</span> олонлог руух <span class="math inline">\(f\)</span> функц гэдэг нь <span class="math inline">\(x \in X\)</span> бүрд <span class="math inline">\(f(x)\)</span> гэж тэмдэглэгдэх цорын ганц <span class="math inline">\(y \in Y\)</span>-ийг харгалзуулдаг дүрэм гэж хэлдэг (өөрөөр хэлбэл, <span class="math inline">\(f(x) = y\)</span>). Энэ ойлголт нь зорилтот уншигчдадаа ихэвчлэн хангалттай байдаг ч яг нарийн тодорхой биш юм. Энэ нь <em>дүрэм</em>, <em>харгалзуулдаг</em> гэх мэт тодорхойлогдоогүй нэр томьёонд тулгуурладаг. Харин эдгээр сул талыг бид 5.1-р хэсэгт үзсэн харьцааны албан ёсны ойлголтоор нөхөх болно.</p>
+<div id="def-5-13" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1</strong></span> <span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> олонлогууд өгөгдсөн үед <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> рүүх <strong>функц</strong> <span class="math inline">\(f\)</span> (<span class="math inline">\(f : X \to Y\)</span> гэж тэмдэглэнэ) гэдэг нь <span class="math inline">\(x \in X\)</span> бүр <em>цорын ганц</em> <span class="math inline">\(y \in Y\)</span>-тэй харьцаанд ордог <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> рүүх харьцааг хэлнэ. Энэ тохиолдолд бид <span class="math inline">\(x \mathrel{f} y\)</span> эсвэл <span class="math inline">\((x, y) \in f\)</span> гэж бичихийн оронд <span class="math inline">\(f(x) = y\)</span> гэж бичнэ. <span class="math inline">\(f\)</span> нь ойлгомжтой үед <span class="math inline">\(x \mapsto y\)</span> гэж бичиж болно.</p>
+<ol type="a">
+<li><span class="math inline">\(f(x) = y\)</span> буюу <span class="math inline">\(x \mapsto y\)</span> үед <span class="math inline">\(f\)</span> нь <span class="math inline">\(x\)</span> элементийг <span class="math inline">\(y\)</span> элемент рүү <strong>буулгадаг</strong> (maps), эсвэл <span class="math inline">\(y\)</span> нь (<span class="math inline">\(f\)</span>-ийн хувьд) <span class="math inline">\(x\)</span>-ийн <strong>дүр</strong> (image) гэнэ. Мөн <span class="math inline">\(f\)</span> нь <span class="math inline">\(X\)</span> олонлогийг <span class="math inline">\(Y\)</span> олонлог руу буулгадаг гэдэг. Үнэндээ функцүүдийг заримдаа <strong>буулгалт</strong> (maps) гэж нэрлэдэг.</li>
+<li><span class="math inline">\(f\)</span>-ийн <strong>тодорхойлогдох муж</strong> (domain) нь <span class="math inline">\(X\)</span> олонлог байна. Өөрөөр хэлбэл, <span class="math inline">\(\text{domain}(f) = X\)</span>.</li>
+<li><span class="math inline">\(f\)</span>-ийн <strong>кодомен</strong> буюу <strong>очих муж</strong> (codomain, target) нь <span class="math inline">\(Y\)</span> олонлог байна.</li>
+<li><span class="math inline">\(f\)</span>-ийн <strong>утгын муж</strong> буюу <strong>дүр</strong> (range, image) нь <span class="math display">\[\text{range}(f) = \{y : y \in Y \text{ ба ямар нэг } x \in X \text{ хувьд } f(x) = y\}\]</span> олонлог байна.</li>
+</ol>
+</div>
+<p><span class="quarto-unresolved-ref">?fig-5-13-т</span> функцийн бүтцийг харуулсан бол <span class="quarto-unresolved-ref">?fig-5-14-т</span> харьцаа нь функцийн нөхцөлийг хангахын тулд зайлсхийх ёстой гол шинжийг харуулав.</p>
+<div id="fig-5-13" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-5-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/fig-5-13.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-5-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;1: Функцийн бүтэц
+</figcaption>
+</figure>
+</div>
+<div id="fig-5-14" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-5-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/fig-5-14.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-5-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;2: Функц биш харьцаа
+</figcaption>
+</figure>
+</div>
+<div id="exm-5-34" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1</strong></span> <span class="math inline">\(f\)</span> нь <span class="math inline">\(\{0, 1, 2, 3, 4\}\)</span>-өөс <span class="math inline">\(\{1, 2, 3, 4, 5, 6\}\)</span> руух <span class="math inline">\(f(x) = \binom{4}{x}\)</span> гэж тодорхойлогдсон функц байг. Өөрөөр хэлбэл, <span class="math display">\[f : \{0, 1, 2, 3, 4\} \to \{1, 2, 3, 4, 5, 6\}.\]</span></p>
+<ol type="a">
+<li><span class="math inline">\(0 \leq x \leq 4\)</span> бүхэл тоо бүрийн хувьд <span class="math inline">\(f\)</span> функц нь <span class="math inline">\(x\)</span>-ийг <span class="math inline">\(\binom{4}{x}\)</span> биномын коэффициент рүү буулгана. Жишээлбэл, <span class="math inline">\(1\)</span>-ийн дүр нь <span class="math inline">\(4\)</span>, <span class="math inline">\(2\)</span>-ын дүр нь <span class="math inline">\(6\)</span> байна. Өөрөөр хэлбэл, <span class="math inline">\(1 \mapsto 4\)</span> ба <span class="math inline">\(2 \mapsto 6\)</span>.</li>
+<li><span class="math inline">\(f\)</span>-ийн тодорхойлогдох муж нь <span class="math inline">\(\{0, 1, 2, 3, 4\}\)</span>.</li>
+<li><span class="math inline">\(f\)</span>-ийн кодомен нь <span class="math inline">\(\{1, 2, 3, 4, 5, 6\}\)</span>.</li>
+<li><span class="math inline">\(f\)</span>-ийн утгын муж нь <span class="math inline">\(\{1, 4, 6\}\)</span>.</li>
+</ol>
+<p><span class="math inline">\(\{y : \text{ямар нэг } x \in \{0, 1, 2, 3, 4\} \text{ хувьд } f(x) = y\}\)</span> нь <span class="math display">\[\{f(0), f(1), f(2), f(3), f(4)\} = \{1, 4, 6, 4, 1\} = \{1, 4, 6\}\]</span> болохыг ажиглаарай.</p>
+</div>
+<div id="exm-5-35" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2</strong></span> &nbsp;</p>
+<ol type="a">
+<li><p><span class="math inline">\(\mathcal{P}(\mathbb{R})\)</span>-ээс <span class="math inline">\(\{0, 1\}\)</span> рүүх <span class="math inline">\(f\)</span> функцийг <span class="math display">\[
+f(A) = \begin{cases}
+1 &amp; \text{хэрэв } \sqrt{2} \in A, \\
+0 &amp; \text{хэрэв } \sqrt{2} \notin A
+\end{cases}
+\]</span> гэж тодорхойлъё. Энэ нь <span class="math inline">\(\mathbb{R}\)</span>-ийн <span class="math inline">\(A\)</span> дэд олонлог бүрийг зөвхөн <span class="math inline">\(A\)</span> нь <span class="math inline">\(\sqrt{2}\)</span> тоог агуулж байх үед л <span class="math inline">\(1\)</span> рүү буулгадаг <span class="math inline">\(f : \mathcal{P}(\mathbb{R}) \to \{0, 1\}\)</span> функцийг тодорхойлно. <span class="math inline">\(f\)</span>-ийн утгын муж нь <span class="math inline">\(\{0, 1\}\)</span> бүхэлдээ байна. Жишээлбэл, <span class="math inline">\(f(\mathbb{Z}) = 0\)</span> ба <span class="math inline">\(f(\{0, \sqrt{2}\}) = 1\)</span>. Тиймээс <span class="math inline">\(0\)</span> болон <span class="math inline">\(1\)</span> хоёулаа утгын мужид оршино. Энэ функц нь <strong>индикатор (заагч) функцийн</strong> жишээ юм. Энэ тохиолдолд <span class="math inline">\(f\)</span> нь олонлог <span class="math inline">\(\sqrt{2}\)</span>-ийг агуулж байгаа эсэхийг заана.</p></li>
+<li><p><span class="math inline">\(\mathcal{P}(\mathbb{R})\)</span>-ээс <span class="math inline">\(\{0, 1\}\)</span> рүүх <span class="math inline">\(f\)</span>-ийг <span class="math display">\[
+f(A) = \begin{cases}
+1 &amp; \text{хэрэв } \sqrt{2} \in A, \\
+0 &amp; \text{хэрэв } \sqrt{3} \in A
+\end{cases}
+\]</span> гэж тодорхойлъё. Энэ томьёо нь функц тодорхойлохгүй. Асуудал нь <span class="math inline">\(A\)</span> олонлог <span class="math inline">\(\sqrt{2}\)</span> ба <span class="math inline">\(\sqrt{3}\)</span>-ийг хоёуланг нь агуулж байх үед <span class="math inline">\(f(A)\)</span>-д цорын ганц утга оноогдохгүй байна. Энэ томьёо нь зөвхөн харьцаа л тодорхойлно. Жишээлбэл, <span class="math inline">\(\{\sqrt{2}, \sqrt{3}\} \mathrel{f} 1\)</span> ба <span class="math inline">\(\{\sqrt{2}, \sqrt{3}\} \mathrel{f} 0\)</span>.</p></li>
+</ol>
+</div>
+<p><strong>Зөв тодорхойлогдсон функц (Well-Defined Functions).</strong> <a href="#exm-5-35" class="quarto-xref">Example&nbsp;<span>2</span></a>(b) шиг жишээн дээр бид <span class="math inline">\(f\)</span> харьцааг <strong>зөв тодорхойлогдоогүй функц</strong> гэж хэлдэг. Энгийнээр хэлбэл, энэ нь <span class="math inline">\(f\)</span> нь функц биш гэсэнтэй яг ижил. Гэвч өнгөц харахад функц үүсгэж байгаа мэт санагдах томьёог нарийн шинжлэхэд функц биш болох нь харагддаг тул <em>зөв тодорхойлогдсон</em> гэсэн нэмэлт тодотголыг онцлох зорилгоор ашигладаг. Үнэндээ <span class="math inline">\(f\)</span> нь функц биш үед <span class="math inline">\(f(x) = y\)</span> гэх мэт тэмдэглэгээ ашиглах нь зохимжгүй.</p>
+<p>Зарим харьцаа функцийн нөхцөлийг хангахгүй байх шалтгаан нь нэлээд нарийн байж болно. <a href="#exm-5-35" class="quarto-xref">Example&nbsp;<span>2</span></a>(b)-д өгөгдсөн томьёо нь хоёрдмол утгатай тул функцийн цорын ганц утгыг гаргаж чадахгүй байна. Илүү энгийн асуудлууд ч гарч болно: тодорхойлогдох муж <span class="math inline">\(X\)</span>-ийн ямар нэг <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(f(x)\)</span> утга тодорхойлогдохгүй байх, эсвэл кодомен <span class="math inline">\(Y\)</span> дотор унахгүй байх тохиолдол бий. Мөн <span class="math inline">\(X\)</span> нь ямар нэг эквивалент харьцааны эквивалент ангиудын олонлог байх үед хоёрдмол утгын асуудал түгээмэл тулгардаг. Ийм хүндрэлийг дараагийн жишээнд харуулъя.</p>
+<div id="exm-5-36" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3</strong></span> <span class="math inline">\(d \in \mathbb{Z}\)</span> ба <span class="math inline">\(d &gt; 1\)</span> байг. <span class="math inline">\(\mathbb{Z}_d = \{[0], [1], \ldots, [d - 1]\}\)</span> нь бүхэл тоонуудын <span class="math inline">\(d\)</span> модулиарх эквивалент ангиудын олонлог болохыг саная.</p>
+<ol type="a">
+<li><p><span class="math inline">\(\mathbb{Z}_d\)</span>-ээс <span class="math inline">\(\mathbb{Z}\)</span> рүүх <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(f([a]) = a\)</span> гэж тодорхойлъё. <span class="math inline">\(f\)</span> нь зөв тодорхойлогдсон функц биш болохыг харуул.</p>
+<p><strong>Бодолт.</strong> Асуудал нь <span class="math inline">\([a]\)</span>-ийн төлөөлөгч <span class="math inline">\(a\)</span>-г функцийн цорын ганц утгыг заахад зөв ашиглаагүй байна. Жишээлбэл, <span class="math inline">\([0] = [d]\)</span> тул манай <span class="math inline">\(f\)</span> функцийн хувьд <span class="math inline">\(f([0]) = f([d])\)</span> байх ёстой. Гэвч өгөгдсөн томьёогоор <span class="math inline">\(f([0]) = 0\)</span> ба <span class="math inline">\(f([d]) = d\)</span> болно. <span class="math inline">\(0 \neq d\)</span> тул <span class="math inline">\([0] = [d]\)</span> оролтын утгад цорын ганц гаралтын утга оноогдоогүй байна. Иймд <span class="math inline">\(f\)</span> нь зөв тодорхойлогдсон функц биш.</p></li>
+<li><p><span class="math inline">\(\mathbb{Z}_d\)</span>-ээс <span class="math inline">\(\mathbb{Z}\)</span> рүүх <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(f([a]) = a \bmod d\)</span> гэж тодорхойлъё. <span class="math inline">\(f\)</span> нь зөв тодорхойлогдсон функц болохыг харуул.</p>
+<p><strong>Бодолт.</strong> Энэ тохиолдолд <span class="math inline">\([a]\)</span>-ийн төлөөлөгч <span class="math inline">\(a\)</span>-г функцийн цорын ганц утгыг заахад зөв ашигласан болохыг харуулъя. <span class="math inline">\(f([a])\)</span>-ийн утга болох <span class="math inline">\(r = a \bmod d\)</span> байг. Тэгвэл <span class="math inline">\(0 \leq r &lt; d\)</span> бөгөөд ямар нэг <span class="math inline">\(q \in \mathbb{Z}\)</span> хувьд <span class="math inline">\(a = dq + r\)</span> байна.</p>
+<p><span class="math inline">\([b] = [a]\)</span> гэж үзье. <span class="math inline">\(f\)</span>-ийн томьёогоор <span class="math inline">\(f([b]) = b \bmod d\)</span> тул бид <span class="math inline">\(b \bmod d = r\)</span> болохыг батлах ёстой. <span class="math inline">\(b \equiv a \pmod{d}\)</span> тул ямар нэг <span class="math inline">\(k \in \mathbb{Z}\)</span> хувьд <span class="math inline">\(b - a = dk\)</span> болно. Үүнээс <span class="math display">\[b = a + dk = dq + r + dk = d(q + k) + r.\]</span> <span class="math inline">\(q + k\)</span> нь бүхэл тоо тул Хуваах алгоритмаар <span class="math inline">\(b \bmod d = r\)</span> болно. Өөрөөр хэлбэл, <span class="math inline">\(f([b]) = f([a])\)</span> болох тул оролтын утга бүр цорын ганц гаралтын утгатай байна.</p></li>
+</ol>
+</div>
+<div id="exm-5-37" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4</strong></span> <span class="math inline">\(f : [-1, 1] \to (-4, 4)\)</span> функцийг <span class="math inline">\(x \mapsto 1 - 2x\)</span> гэж тодорхойлъё.</p>
+<ol type="a">
+<li><p><span class="math inline">\(f\)</span> нь үнэхээр <span class="math inline">\([-1, 1]\)</span> тодорхойлогдох мужийн элементүүдийг <span class="math inline">\((-4, 4)\)</span> кодомен руу буулгадаг, өөрөөр хэлбэл <span class="math inline">\(f\)</span> нь <span class="math inline">\([-1, 1]\)</span>-ээс <span class="math inline">\((-4, 4)\)</span> рүүх зөв тодорхойлогдсон функц болохыг харуул.</p>
+<p><strong>Бодолт.</strong> Хэрэв <span class="math inline">\(x \in [-1, 1]\)</span> бол дараах тэнцэтгэл бишүүд: <span class="math display">\[
+\begin{aligned}
+-1 \leq x &amp;\leq 1 &amp;&amp; \text{($2$-оор үржүүлбэл)} \\
+-2 \leq 2x &amp;\leq 2 &amp;&amp; \text{($-1$-ээр үржүүлээд $1$-ийг нэмбэл)} \\
+-1 \leq 1 - 2x &amp;\leq 3
+\end{aligned}
+\]</span> нь <span class="math inline">\(f(x) \in [-1, 3] \subseteq (-4, 4)\)</span> болохыг харуулна.</p></li>
+<li><p><span class="math inline">\(f\)</span>-ийн утгын муж нь <span class="math inline">\([-1, 3]\)</span> болохыг харуул.</p>
+<p><strong>Бодолт.</strong> (a) хэсэгт бид утгын муж нь <span class="math inline">\([-1, 3]\)</span>-ийн дэд олонлог болохыг харуулсан. Тэнцүү болохыг батлахын тулд эсрэгээр нь <span class="math inline">\(y \in [-1, 3]\)</span> бүрийн хувьд <span class="math inline">\(x \mapsto y\)</span> байх ямар нэг <span class="math inline">\(x \in [-1, 1]\)</span> олдоно гэдгийг харуулах ёстой. <span class="math inline">\(y \in [-1, 3]\)</span> байг. Бид <span class="math inline">\(-1 \leq x \leq 1\)</span> ба <span class="math inline">\(1 - 2x = y\)</span> байх <span class="math inline">\(x\)</span> утгыг хайж байна. Энэ тэгшитгэлийг <span class="math inline">\(x = \frac{1 - y}{2}\)</span> хангах тул <span class="math inline">\(-1 \leq \frac{1 - y}{2} \leq 1\)</span> болохыг шалгахад хангалттай. Дараах тэнцэтгэл бишүүд: <span class="math display">\[
+\begin{aligned}
+-1 \leq y &amp;\leq 3 &amp;&amp; \text{($-1$-ээр үржүүлбэл)} \\
+-3 \leq -y &amp;\leq 1 &amp;&amp; \text{($1$-ийг нэмбэл)} \\
+-2 \leq 1 - y &amp;\leq 2 &amp;&amp; \text{($2$-т хуваавал)} \\
+-1 \leq \frac{1 - y}{2} &amp;\leq 1
+\end{aligned}
+\]</span> нь <span class="math inline">\([-1, 3]\)</span> нь утгын мужийн дэд олонлог болохыг баталж байгаа бөгөөд тиймээс <span class="math inline">\([-1, 3]\)</span> нь <span class="math inline">\(f\)</span>-ийн утгын муж юм.</p></li>
+</ol>
+</div>
+<section id="sec-composing-functions" class="level3">
+<h3 class="anchored" data-anchor-id="sec-composing-functions">Функцийн давхарлал (Композиц)</h3>
+<p>Зарим тохиолдолд нэг функцийн дараа нөгөө функцийг залгуулан хэрэглэх нь утга учиртай байдаг. Өөрөөр хэлбэл, нэг функцийн гаралтын утгыг нөгөө функцийн оролтын утга болгон ашиглаж болно.</p>
+<div id="def-5-14" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2</strong></span> <span class="math inline">\(f\)</span>-ийн утгын муж нь <span class="math inline">\(g\)</span>-ийн тодорхойлогдох мужийн дэд олонлог байх <span class="math inline">\(f : X \to Y\)</span> ба <span class="math inline">\(g : W \to Z\)</span> функцүүд өгөгдсөн байг. Тэдгээрийн <strong>давхарлал (композиц)</strong> буюу <span class="math inline">\(g \circ f\)</span> гэж тэмдэглэгдэх функц нь <span class="math display">\[\forall x \in X, \quad (g \circ f)(x) = g(f(x))\]</span> томьёогоор тодорхойлогдох <span class="math inline">\(g \circ f : X \to Z\)</span> функц юм. <span class="math inline">\(g \circ f\)</span> тэмдэглэгээг «<span class="math inline">\(g\)</span>-ийн <span class="math inline">\(f\)</span>-тэй давхарлал» гэж уншина.</p>
+</div>
+<p><span class="quarto-unresolved-ref">?fig-5-15-т</span> хоёр функцийн давхарлалын бүтцийг харуулав. Зургийн голд байгаа зууван дүрс нь <span class="math inline">\(f\)</span>-ийн утгын мужийг, тэгш өнцөгт нь <span class="math inline">\(g\)</span>-ийн тодорхойлогдох мужийг илэрхийлнэ.</p>
+<div id="fig-5-15" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-5-15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/fig-5-15.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-5-15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;3: Функцийн давхарлалын бүтэц
+</figcaption>
+</figure>
+</div>
+<div id="exm-5-38" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5</strong></span> <span class="math inline">\(f : \{0, 1, 2\} \to \{0, 1, 2, 3, 4\}\)</span> функцийг <span class="math inline">\(f(x) = 2x\)</span> гэж, <span class="math inline">\(g : \{0, 1, 2, 3, 4\} \to \{1, 2, 3, 4, 5, 6\}\)</span> функцийг <span class="math inline">\(g(x) = \binom{4}{x}\)</span> гэж тодорхойлъё. Тэгвэл <span class="math display">\[g \circ f : \{0, 1, 2\} \to \{1, 2, 3, 4, 5, 6\}\]</span> нь <span class="math display">\[(g \circ f)(x) = g(f(x)) = g(2x) = \binom{4}{2x}, \quad \forall x \in \{0, 1, 2\}\]</span> гэж өгөгдөнө.</p>
+</div>
+<div id="exm-5-39" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6</strong></span> <span class="math inline">\(f : [-1, 1] \to (-4, 4)\)</span> функцийг <span class="math inline">\(f(x) = 1 - 2x\)</span> гэж, <span class="math inline">\(g : (-2, 3] \to [0, \infty)\)</span> функцийг <span class="math inline">\(g(x) = \frac{1}{x + 2}\)</span> гэж тодорхойлъё. <a href="#exm-5-37" class="quarto-xref">Example&nbsp;<span>4</span></a>(b)-ээр <span class="math inline">\(\text{range}(f) = [-1, 3] \subseteq (-2, 3]\)</span> байна. Тиймээс <span class="math inline">\(g \circ f\)</span> давхарлал тодорхойлогдох бөгөөд <span class="math inline">\([-1, 1]\)</span>-ийг <span class="math inline">\([0, \infty)\)</span> рүү дараах томьёогоор буулгана: <span class="math display">\[(g \circ f)(x) = g(f(x)) = g(1 - 2x) = \frac{1}{(1 - 2x) + 2} = \frac{1}{3 - 2x}.\]</span></p>
+</div>
+<p>Функцийн тодорхойлолтоос <span class="math inline">\(F : X \to W\)</span> ба <span class="math inline">\(F' : X' \to W'\)</span> хоёр функц тэнцүү (<span class="math inline">\(F = F'\)</span>) байх зөвхөн тэр үед л <span class="math inline">\(X = X'\)</span>, <span class="math inline">\(W = W'\)</span> бөгөөд <span class="math inline">\(\forall x \in X\)</span> хувьд <span class="math inline">\(F(x) = F'(x)\)</span> байх нь мөрдөнө. Бид энэ баримтыг дараагийн үр дүнгийн баталгаанд ашиглана.</p>
+<div id="thm-5-7" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (Функцийн давхарлалын бүлэглэх чанар)</strong></span> Дурын <span class="math inline">\(f : X \to Y\)</span>, <span class="math inline">\(g : Y \to Z\)</span>, <span class="math inline">\(h : Z \to W\)</span> функцүүдийн хувьд <span class="math display">\[(h \circ g) \circ f = h \circ (g \circ f).\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Давхарлалын тодорхойлолтоор (<a href="#def-5-14" class="quarto-xref">Definition&nbsp;<span>2</span></a>) <span class="math inline">\((h \circ g) \circ f\)</span> болон <span class="math inline">\(h \circ (g \circ f)\)</span> хоёулаа <span class="math inline">\(X\)</span> тодорхойлогдох муж, <span class="math inline">\(W\)</span> кодоментэй байна. Тиймээс бид энэ хоёр давхарлалын гаралтын утгууд дээр анхаарлаа хандуулъя. <span class="math inline">\(x \in X\)</span> байг. <span class="math display">\[((h \circ g) \circ f)(x) = (h \circ g)(f(x)) = h(g(f(x)))\]</span> ба <span class="math display">\[(h \circ (g \circ f))(x) = h((g \circ f)(x)) = h(g(f(x)))\]</span> болохыг ажиглая. <span class="math inline">\(((h \circ g) \circ f)(x) = (h \circ (g \circ f))(x)\)</span> бөгөөд <span class="math inline">\(x\)</span> нь дурын элемент тул <span class="math inline">\((h \circ g) \circ f = h \circ (g \circ f)\)</span> мөрдөнө.</p>
+</div>
+<p><span class="quarto-unresolved-ref">?def-5-14-ийг</span> өргөтгөн хоёр харьцааны давхарлалыг мөн тодорхойлж болно. Үүнийг дасгалуудад авч үзэх бөгөөд өгөгдлийн сан дахь хэрэглээг нь судлах болно.</p>
+</section>
+<section id="sec-focusing-on-real-functions" class="level3">
+<h3 class="anchored" data-anchor-id="sec-focusing-on-real-functions">Бодит функцүүд</h3>
+<p>Бодит функцүүдийг 1.3-р хэсэгт албан бусаар танилцуулсан. Одоо бид <span class="quarto-unresolved-ref">?def-5-13-т</span> тулгуурлан тэдгээрийг <span class="math inline">\(\mathbb{R}\)</span>-ийн дэд олонлогийг <span class="math inline">\(\mathbb{R}\)</span>-ийн дэд олонлог руу буулгадаг функцүүд гэж илүү албан ёсоор тодорхойлъё. Бодит олон гишүүнт функцүүд болон илтгэгч функцүүд нь бодит функцийн чухал жишээнүүд юм.</p>
+<div id="def-5-15" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3</strong></span> &nbsp;</p>
+<ol type="a">
+<li><strong>Бодит олон гишүүнт функц</strong> гэдэг нь <span class="math inline">\(\forall x \in \mathbb{R}\)</span> хувьд <span class="math display">\[f(x) = c_n x^n + c_{n-1} x^{n-1} + \cdots + c_1 x + c_0\]</span> байх <span class="math inline">\(n \in \mathbb{N}\)</span> болон <span class="math inline">\(c_n, c_{n-1}, \ldots, c_0 \in \mathbb{R}\)</span> олддог бодит функц <span class="math inline">\(f\)</span>-ийг хэлнэ. <span class="math inline">\(n = 0\)</span> үед <span class="math inline">\(f(x) = c_0\)</span> олон гишүүнт нь <strong>тогтмол функц</strong> болно.</li>
+<li><strong>Илтгэгч функц</strong><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> гэдэг нь <span class="math inline">\(\forall x \in \mathbb{R}\)</span> хувьд <span class="math display">\[f(x) = b^x\]</span> байх ямар нэг <span class="math inline">\(b \in \mathbb{R}^+\)</span> олддог бодит функц <span class="math inline">\(f\)</span>-ийг хэлнэ. <span class="math inline">\(b\)</span> тоог түүний <strong>суурь</strong> гэнэ. <span class="math inline">\(b\)</span> нь Эйлерийн тоо <span class="math inline">\(e \approx 2.718\)</span> байх үед <span class="math inline">\(f(x) = e^x\)</span> функцийг <strong>натурал илтгэгч функц</strong> гэж нэрлэнэ.</li>
+</ol>
+</div>
+<p>Олон гишүүнтийн жишээнд <span class="math inline">\(3x^2 + 2\)</span> болон <span class="math inline">\(\sqrt{2}x^3 - \frac{1}{4}x + \pi\)</span> томьёонууд орох боловч <span class="math inline">\(4x^{1/2} + 1 = 4\sqrt{x} + 1\)</span> нь олон гишүүнт биш. <span class="math inline">\(e^x\)</span>-ээс гадна илтгэгч функцийн чухал жишээнүүдэд <span class="math inline">\(2^x\)</span> болон <span class="math inline">\(2^{-x} = \frac{1}{2^x} = \left(\frac{1}{2}\right)^x\)</span> орно.</p>
+<p><span class="math inline">\(f : X \to Y\)</span> <strong>функцийн график</strong> гэдэг нь <span class="math display">\[\{(x, y) : x \in X, \, y \in Y, \text{ ба } f(x) = y\} \tag{5.1}\]</span> олонлогийг хэлнэ. <span class="math inline">\(f\)</span> нь бодит функц үед (5.1)-ийн зураг нь <span class="math inline">\(f\)</span>-ийн шинж чанарыг ойлгоход үнэтэй хэрэгсэл болдог. Бодит функцүүдийн графикийн үндсэн жишээнүүдийг <span class="quarto-unresolved-ref">?fig-5-16-д</span> харуулав.</p>
+<div id="fig-5-16" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-5-16-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/fig-5-16.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-5-16-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;4: Бодит функцүүдийн жишээнүүд
+</figcaption>
+</figure>
+</div>
+<div id="exm-5-40" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7</strong></span> <span class="math inline">\(\mathbb{R}\)</span> дээрх <span class="math inline">\(\{(x, y) : x = y^2\}\)</span> харьцаа нь <span class="math inline">\((4, 2)\)</span> болон <span class="math inline">\((4, -2)\)</span> хоёуланг нь агуулдаг тул функц биш болох нь харагдаж байна; <span class="math inline">\(4\)</span>-ийн дүр болох цорын ганц <span class="math inline">\(y\)</span> утга байхгүй.</p>
+<div id="fig-exm-5-40" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-exm-5-40-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/exm-5-40.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-exm-5-40-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;5: <span class="math inline">\(x = y^2\)</span> харьцааны график
+</figcaption>
+</figure>
+</div>
+</div>
+<p><span class="math inline">\(\mathbb{R}\)</span> дээрх харьцааны хувьд функцийн тодорхойлолтыг <em>босоо шулууны шалгуур</em> гэж нэрлэгдэх хэлбэрээр илэрхийлж болно.</p>
+<p><strong>Шалгуур (Босоо шулууны шалгуур).</strong> <span class="math inline">\(X \subseteq \mathbb{R}\)</span>, <span class="math inline">\(Y \subseteq \mathbb{R}\)</span> байх ба <span class="math inline">\(R\)</span> нь <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> рүүх харьцаа байг. <span class="math inline">\(\mathbb{R}^2\)</span> дахь бүх босоо шулуунуудыг (ямар нэг <span class="math inline">\(a \in \mathbb{R}\)</span> хувьд <span class="math inline">\(x = a\)</span> хэлбэрийн) авч үзье. Хэрэв ийм босоо шулуун бүр <span class="math inline">\(R\)</span>-тэй <em>хамгийн ихдээ нэг удаа</em> огтлолцвол <span class="math inline">\(R\)</span> нь функц байна. Түүнчлэн <span class="math inline">\(x = a\)</span> босоо шулуун бүр <span class="math inline">\(R\)</span>-тэй:</p>
+<ol type="i">
+<li>хэрэв <span class="math inline">\(a \in X\)</span> бол <em>яг нэг удаа</em>,</li>
+<li>хэрэв <span class="math inline">\(a \notin X\)</span> бол <em>огт огтлолцохгүй</em> байх ёстой.</li>
+</ol>
+<p><a href="#exm-5-40" class="quarto-xref">Example&nbsp;<span>7</span></a> дэх <span class="math inline">\(x = y^2\)</span> харьцаа функц биш болохыг босоо шулууны шалгуураар харж болно. <span class="quarto-unresolved-ref">?exm-5-40-т</span> өгсөн үндэслэл нь <span class="math inline">\(x = 4\)</span> шулуун <span class="math inline">\(x = y^2\)</span> харьцаатай нэгээс олон удаа огтлолцдогийг харуулж байна. Веннийн диаграмм олонлогийн адилтгалын талаар зөн совингийн ойлголт өгдгийн адил босоо шулууны шалгуур нь <span class="math inline">\(\mathbb{R}\)</span> дээрх функц ба харьцааны ялгааг харах боломжийг олгодог. Гэвч хатуу баталгаа нь зөвхөн зурагт бус, харин (<span class="quarto-unresolved-ref">?exm-5-40-т</span> хийсний адил) функцийн тодорхойлолтод тулгуурлах ёстой.</p>
+<p>Босоо шулууны шалгууртай төстэйгөөр бодит функцийн утгын мужийг хэвтээ шулуунуудыг авч үзэн харж болно.</p>
+<p><strong>Шалгуур (Утгын мужийн хэвтээ шулууны шалгуур).</strong> <span class="math inline">\(X \subseteq \mathbb{R}\)</span>, <span class="math inline">\(Y \subseteq \mathbb{R}\)</span> байх ба <span class="math inline">\(f : X \to Y\)</span> байг. <span class="math inline">\(\mathbb{R}^2\)</span> дахь бүх хэвтээ шулуунуудыг (ямар нэг <span class="math inline">\(b \in \mathbb{R}\)</span> хувьд <span class="math inline">\(y = b\)</span> хэлбэрийн) авч үзье. <span class="math inline">\(f\)</span>-ийн утгын муж нь <span class="math inline">\(y = b\)</span> шулуун <span class="math inline">\(f\)</span>-ийн графиктай <em>дор хаяж нэг удаа</em> огтлолцдог бүх <span class="math inline">\(b\)</span> утгуудаас бүрдэнэ.</p>
+<p>Энэ номын туршид хэрэв функц томьёогоор өгөгдөж, тодорхойлогдох муж нь заагдаагүй бол тухайн универсаль олонлогийн хүрээнд уг томьёоны утгыг бодож болох бүх утгуудын олонлогийг тодорхойлогдох муж гэж ойлгоно. Үүнтэй адилаар кодомен нь заагдаагүй бол тодорхойлогдох мужийн элементүүдийн дүрүүдийн олонлогийг (өөрөөр хэлбэл, утгын мужийг) кодомен гэж авна.</p>
+<div id="exm-5-41" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8</strong></span> <span class="quarto-unresolved-ref">?fig-5-16-д</span> үзүүлсэн бодит функц бүрийн тодорхойлогдох муж болон утгын мужийг <span class="quarto-unresolved-ref">?tbl-5-5-т</span> жагсаав. Жишээлбэл, <span class="math inline">\(\frac{1}{x}\)</span> нь <span class="math inline">\(x = 0\)</span>-ээс бусад бүх бодит тоо <span class="math inline">\(x\)</span>-ийн хувьд тодорхойлогдоно. Иймд <span class="math inline">\(\frac{1}{x}\)</span>-ийн тодорхойлогдох муж нь <span class="math inline">\(\mathbb{R} \setminus \{0\}\)</span> бөгөөд түүний график дээр <span class="math inline">\(x = 0\)</span> байх <span class="math inline">\((x, y)\)</span> цэг байхгүй. <span class="math inline">\(\frac{1}{x}\)</span>-ийн утгын мужийг тодорхойлохын тулд <span class="math inline">\(y\)</span> нь дурын бодит тоо байг. <span class="math inline">\(\frac{1}{x} = y\)</span> байх <span class="math inline">\(x \in \mathbb{R} \setminus \{0\}\)</span> утгыг олж чадах уу? Энэ тэгшитгэл нь <span class="math inline">\(x = \frac{1}{y}\)</span>-тэй эквивалент тул ийм <span class="math inline">\(x\)</span> нь зөвхөн <span class="math inline">\(y \neq 0\)</span> үед л олдоно. Иймд <span class="math inline">\(\frac{1}{x}\)</span>-ийн утгын муж нь <span class="math inline">\(\mathbb{R} \setminus \{0\}\)</span> бөгөөд түүний график дээр <span class="math inline">\(y = 0\)</span> байх <span class="math inline">\((x, y)\)</span> цэг байхгүй.</p>
+<div id="tbl-5-5" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-5-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: <a href="#fig-5-16" class="quarto-xref">Зураг&nbsp;<span>4</span></a> дахь функцүүдийн тодорхойлогдох муж ба утгын муж
+</figcaption>
+<div aria-describedby="tbl-5-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 35%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(f(x)\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(f\)</span>-ийн тодорхойлогдох муж</th>
+<th style="text-align: center;"><span class="math inline">\(f\)</span>-ийн утгын муж</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{6}x^3 - \frac{1}{6}x + 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathbb{R}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathbb{R}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(e^x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathbb{R}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, \infty)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(|x|\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathbb{R}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\([0, \infty)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\left(\frac{1}{2}\right)^x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathbb{R}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, \infty)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{x}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathbb{R} \setminus \{0\}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathbb{R} \setminus \{0\}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\sqrt{x}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\([0, \infty)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\([0, \infty)\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<div id="exm-5-42" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9</strong></span> Бүхэл хэсгийн функц <span class="math inline">\(f(x) = \lfloor x \rfloor\)</span> нь бодит функцийн жишээ юм. <span class="math inline">\(x \in \mathbb{R}\)</span> бүрийн хувьд <span class="math inline">\(\lfloor x \rfloor\)</span> нь <span class="math inline">\(n \leq x &lt; n + 1\)</span> байх цорын ганц бүхэл тоо <span class="math inline">\(n\)</span> гэдгийг саная.</p>
+<div id="fig-exm-5-42" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-exm-5-42-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/exm-5-42.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-exm-5-42-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;6: <span class="math inline">\(y = \lfloor x \rfloor\)</span> функцийн график
+</figcaption>
+</figure>
+</div>
+<p><span class="math inline">\(f\)</span>-ийн тодорхойлогдох муж нь <span class="math inline">\(\mathbb{R}\)</span>, утгын муж нь <span class="math inline">\(\mathbb{Z}\)</span> байна. Иймд бүхэл хэсгийн функцийг <span class="math inline">\(\mathbb{R}\)</span>-ээс <span class="math inline">\(\mathbb{Z}\)</span> рүүх функц гэж мөн үзэж болно.</p>
+</div>
+</section>
+<section id="sec-exercises-5-3" class="level3">
+<h3 class="anchored" data-anchor-id="sec-exercises-5-3">5.3-р хэсгийн дасгалууд</h3>
+<ol type="1">
+<li><em>Кодомен</em> гэдэг нь <em>утгын муж</em>-тай ижил утгатай юу?</li>
+<li>Функц нь өөрийн тодорхойлогдох мужийг кодомен руугаа буулгадаг уу?</li>
+</ol>
+<p><em>3–14-р дасгалд өгөгдсөн байдлаар «тодорхойлогдсон» <span class="math inline">\(f\)</span> нь функц мөн эсэхийг тогтоо. Хэрэв зөв тодорхойлогдоогүй бол яагаад гэдгийг тайлбарла.</em></p>
+<ol start="3" type="1">
+<li><span class="math inline">\(\mathbb{Z}\)</span>-ээс <span class="math inline">\(\mathbb{Z}^+\)</span> рүүх <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(f(n) = 2^{n-1}\)</span> гэж тодорхойлъё.</li>
+<li><span class="math inline">\(\mathbb{Z}^+\)</span>-ээс <span class="math inline">\(\mathbb{Z}^+\)</span> рүүх <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(f(n) = 3n^2 - 2\)</span> гэж тодорхойлъё.</li>
+<li><span class="math inline">\([0, \infty)\)</span>-ээс <span class="math inline">\(\mathbb{R}\)</span> рүүх <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(x \mapsto \pm\sqrt{x}\)</span> гэж тодорхойлъё.</li>
+<li><span class="math inline">\(\mathbb{R}\)</span>-ээс <span class="math inline">\(\mathcal{P}(\mathbb{R})\)</span> рүүх <span class="math inline">\(f\)</span>-ийг дараах байдлаар тодорхойлъё:
+<ol type="a">
+<li><span class="math inline">\(x \mapsto \{x\}\)</span>.</li>
+<li><span class="math inline">\(x \mapsto \{x, -x\}\)</span>.</li>
+</ol></li>
+<li><span class="math inline">\(\mathbb{Z}\)</span>-ээс <span class="math inline">\(\mathbb{Z}\)</span> рүүх <span class="math inline">\(f\)</span>-ийг дараах байдлаар тодорхойлъё:
+<ol type="a">
+<li><span class="math inline">\(f(n) = \frac{n}{2}\)</span>.</li>
+<li><span class="math inline">\(f(n) = 2n\)</span>.</li>
+</ol></li>
+<li><span class="math inline">\(\mathbb{Z}\)</span>-ээс <span class="math inline">\(\mathbb{Q}\)</span> рүүх <span class="math inline">\(f\)</span>-ийг дараах байдлаар тодорхойлъё:
+<ol type="a">
+<li><span class="math inline">\(f(n) = \frac{1}{n^2 + 1}\)</span>.</li>
+<li><span class="math inline">\(f(n) = \frac{1}{n^2}\)</span>.</li>
+</ol></li>
+<li><span class="math inline">\(\mathbb{Z}\)</span>-ээс <span class="math inline">\(\mathbb{Q}\)</span> рүүх <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(n \mapsto \frac{3n + 1}{2n - 1}\)</span> гэж тодорхойлъё.</li>
+<li><span class="math inline">\(\mathbb{Q}\)</span>-ээс <span class="math inline">\(\mathbb{Q}\)</span> рүүх <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(r \mapsto \frac{r - 1}{3r + 2}\)</span> гэж тодорхойлъё.</li>
+<li><span class="math inline">\(\mathbb{Q}\)</span>-ээс <span class="math inline">\(\mathbb{Q}\)</span> рүүх <span class="math inline">\(f\)</span>-ийг дараах байдлаар тодорхойлъё:
+<ol type="a">
+<li><span class="math inline">\(f\left(\frac{m}{n}\right) = n\)</span>.</li>
+<li><span class="math inline">\(f\left(\frac{m}{n}\right) = m\)</span>.</li>
+<li><span class="math inline">\(f\left(\frac{m}{n}\right) = \begin{cases} \frac{n}{m} &amp; \text{хэрэв } m \neq 0, \\ 0 &amp; \text{хэрэв } m = 0. \end{cases}\)</span></li>
+</ol></li>
+<li><span class="math inline">\(\mathbb{Q}\)</span>-ээс <span class="math inline">\(\mathbb{Q}\)</span> рүүх <span class="math inline">\(f\)</span>-ийг дараах байдлаар тодорхойлъё:
+<ol type="a">
+<li><span class="math inline">\(f\left(\frac{m}{n}\right) = m - n\)</span>.</li>
+<li><span class="math inline">\(f\left(\frac{m}{n}\right) = \frac{m - n}{n}\)</span>.</li>
+<li><span class="math inline">\(f\left(\frac{m}{n}\right) = \frac{m + 1}{n}\)</span>.</li>
+</ol></li>
+<li>* <span class="math inline">\(\mathbb{Z}_5\)</span>-ээс <span class="math inline">\(\mathbb{Z}_{10}\)</span> рүүх <span class="math inline">\(f\)</span>-ийг дараах байдлаар тодорхойлъё:
+<ol type="a">
+<li><span class="math inline">\([a]_5 \mapsto [a]_{10}\)</span>.</li>
+<li><span class="math inline">\([a]_5 \mapsto [2a]_{10}\)</span>.</li>
+</ol></li>
+<li>* <span class="math inline">\(\mathbb{Z}_{10}\)</span>-ээс <span class="math inline">\(\mathbb{Z}_5\)</span> рүүх <span class="math inline">\(f\)</span>-ийг дараах байдлаар тодорхойлъё:
+<ol type="a">
+<li><span class="math inline">\([a]_{10} \mapsto [a]_5\)</span>.</li>
+<li><span class="math inline">\([a]_{10} \mapsto \left[\frac{a}{2}\right]_5\)</span>.</li>
+</ol></li>
+<li>Тамерагийн дарга ажилтнуудын цалин нь тэд хэр шаргуу ажилласнаас хамаарах функц байна гэж амлажээ. Жилийн турш хамт олноосоо хамаагүй илүү цаг ажилласны дараа Тамера өөрийгөө болон хамт олноо бүгд ижил цалин авч байгааг олж мэджээ. Дарга нь амлалтаа биелүүлсэн үү? Тайлбарла.</li>
+<li>Анагаах ухааны томоохон судалгаанд өндрийг инчээр, жинг фунтаар хэмжиж, тус бүрийг хамгийн ойрын бүхэл тоо руу тоймложээ. Энэ судалгаанд жин нь өндрийн функц гэж дүгнэх нь үндэслэлтэй юу? Тайлбарла.</li>
+</ol>
+<p><em>17–26-р дасгалд өгөгдсөн функцийн тодорхойлогдох муж ба утгын мужийг заа. Хариултаа батлах шаардлагагүй.</em></p>
+<ol start="17" type="1">
+<li><span class="math inline">\(n \mapsto n^2\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : \{-3, -2, \ldots, 3\} \to \{-10, -9, \ldots, 10\}\)</span> функц.</li>
+<li><span class="math inline">\(n \mapsto \frac{n}{2}\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : \{-4, -2, \ldots, 4\} \to \{-3, -2, \ldots, 3\}\)</span> функц.</li>
+<li><span class="math inline">\(n \mapsto 2^n\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : \{0, 1, \ldots, 4\} \to \{0, 1, \ldots, 25\}\)</span> функц.</li>
+<li><span class="math inline">\(n \mapsto n!\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : \{0, 1, \ldots, 4\} \to \{0, 1, \ldots, 25\}\)</span> функц.</li>
+<li><span class="math inline">\(x \mapsto x^2 - 1\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : \mathbb{R} \to \mathbb{R}\)</span> функц.</li>
+<li><span class="math inline">\(f(x) = \frac{1}{x^2}\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : (\mathbb{R} \setminus \{0\}) \to \mathbb{R}\)</span> функц.</li>
+<li><span class="math inline">\(f(x) = \sqrt{x - 1}\)</span>.</li>
+<li><span class="math inline">\(f(x) = \sqrt{x} - 1\)</span>.</li>
+<li><span class="math inline">\(f(x) = \frac{1}{x + 1}\)</span>.</li>
+<li><span class="math inline">\(f(x) = \frac{1}{x^2 + 1}\)</span>.</li>
+</ol>
+<p><em>27–32-р дасгалд утгын муж нь заасан олонлог болохыг батал.</em></p>
+<ol start="27" type="1">
+<li><span class="math inline">\(n \mapsto (n - 2)^2\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : \{0, 1, \ldots, 6\} \to \mathbb{Z}\)</span> функц нь <span class="math inline">\(\{0, 1, 4, 9, 16\}\)</span> утгын мужтай.</li>
+<li><span class="math inline">\(n \mapsto |4 - n|\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : \{0, 1, \ldots, 6\} \to \mathbb{Z}\)</span> функц нь <span class="math inline">\(\{0, 1, 2, 3, 4\}\)</span> утгын мужтай.</li>
+<li><span class="math inline">\(f(x) = 3x - 2\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : [0, 2] \to \mathbb{R}\)</span> функц нь <span class="math inline">\([-2, 4]\)</span> утгын мужтай.</li>
+<li><span class="math inline">\(f(x) = 3 - 2x\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : [1, 4) \to \mathbb{R}\)</span> функц нь <span class="math inline">\((-5, 1]\)</span> утгын мужтай.</li>
+<li><span class="math inline">\(f(x) = x^2\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : [0, 2] \to \mathbb{R}\)</span> функц нь <span class="math inline">\([0, 4]\)</span> утгын мужтай.</li>
+<li><span class="math inline">\(f(x) = x^{1/3}\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : [-8, 0] \to \mathbb{R}\)</span> функц нь <span class="math inline">\([-2, 0]\)</span> утгын мужтай.</li>
+</ol>
+<p><em>33–38-р дасгалд өгөгдсөн <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> функцүүдийн хувьд <span class="math inline">\(g \circ f\)</span>-ийг ол.</em></p>
+<ol start="33" type="1">
+<li><span class="math inline">\(f : \mathbb{N} \to \mathbb{N}\)</span> ба <span class="math inline">\(g : \mathbb{N} \to \mathbb{N}\)</span> нь харгалзан <span class="math inline">\(f(n) = n!\)</span> ба <span class="math inline">\(g(n) = n^2\)</span> гэж тодорхойлогдсон функцүүд байг.</li>
+<li><span class="math inline">\(f : \mathbb{N} \to \mathbb{Z}^+\)</span> ба <span class="math inline">\(g : \mathbb{Z}^+ \to \mathbb{Z}^+\)</span> нь харгалзан <span class="math inline">\(f(n) = 2^n\)</span> ба <span class="math inline">\(g(n) = \binom{n + 1}{2}\)</span> гэж тодорхойлогдсон функцүүд байг.</li>
+<li><span class="math inline">\(f(x) = 1 + 3x\)</span> ба <span class="math inline">\(g(x) = 1 - 3x\)</span> байг.</li>
+<li><span class="math inline">\(f(x) = 1 - x^2\)</span> ба <span class="math inline">\(g(x) = 1 + x^2\)</span> байг.</li>
+<li><span class="math inline">\(f : \mathbb{R} \setminus \{0\} \to \mathbb{R}^+\)</span> ба <span class="math inline">\(g : \mathbb{R}^+ \to [0, \infty)\)</span> нь харгалзан <span class="math inline">\(f(x) = \frac{1}{x^2}\)</span> ба <span class="math inline">\(g(x) = \sqrt{x}\)</span> гэж тодорхойлогдсон функцүүд байг.</li>
+<li><span class="math inline">\(f : \mathbb{R} \to \mathbb{R}^+\)</span> ба <span class="math inline">\(g : \mathbb{R}^+ \to [0, \infty)\)</span> нь харгалзан <span class="math inline">\(f(x) = x^2 + 1\)</span> ба <span class="math inline">\(g(x) = x^e\)</span> гэж тодорхойлогдсон функцүүд байг.</li>
+<li>Бит нь <span class="math inline">\(0\)</span> эсвэл <span class="math inline">\(1\)</span> утга авч чаддаг тул бит дээрх үйлдэл нь <span class="math inline">\(\{0, 1\}\)</span>-ээс өөр рүү нь чиглэсэн функц юм. Зөвхөн <span class="math inline">\(f : \{0, 1\} \to \{0, 1\}\)</span> функцүүдийг авч үзье.
+<ol type="a">
+<li><span class="math inline">\(x \mapsto 1 - x\)</span> ба <span class="math inline">\(x \mapsto 1 - x^2\)</span> нь ижил функц мөн үү? Тайлбарла.</li>
+<li><span class="math inline">\(\{0, 1\}\)</span>-ээс өөр рүү нь чиглэсэн хэдэн ялгаатай функц байдаг вэ?</li>
+</ol></li>
+<li><span class="math inline">\(f(x) = \frac{x^2 - 4}{x - 2}\)</span> ба <span class="math inline">\(g(x) = x + 2\)</span> нь ижил функц мөн үү? Тайлбарла.</li>
+</ol>
+<p><em>41–48-р дасгалд хоёр харьцааны давхарлалын дараах тодорхойлолтыг ашигла.</em></p>
+<div id="def-5-16" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4</strong></span> <span class="math display">\[\{y \in Y : \exists x \in X, \, x \mathrel{R} y\} \subseteq \{w \in W : \exists z \in Z, \, w \mathrel{S} z\} \tag{5.2}\]</span> нөхцөлийг хангах <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> рүүх <span class="math inline">\(R\)</span> харьцаа болон <span class="math inline">\(W\)</span>-ээс <span class="math inline">\(Z\)</span> рүүх <span class="math inline">\(S\)</span> харьцаа өгөгдсөн байг. Тэдгээрийн <strong>давхарлал</strong> <span class="math inline">\(S \circ R\)</span> нь <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Z\)</span> рүүх <span class="math display">\[x \mathrel{(S \circ R)} z \quad \text{зөвхөн тэр үед л} \quad \exists y \in Y \text{ байх ба } x \mathrel{R} y \text{ ба } y \mathrel{S} z\]</span> харьцаа юм. Хэрэв <span class="math inline">\(Y \subseteq W\)</span> бол (5.2) нөхцөл хангагдана гэдгийг анхаарна уу.</p>
+</div>
+<ol start="41" type="1">
+<li><p><span class="math inline">\(R\)</span> нь 5.1-р хэсгийн <a href="5-1.html#exm-5-5" class="quarto-xref">Example&nbsp;<span>5</span></a> дахь «эцэг нь байх» харьцаа байг. <span class="math inline">\(R \circ R\)</span>-ийг тодорхойл.</p></li>
+<li><p><span class="math inline">\(R\)</span> нь <span class="math inline">\(\mathbb{Z}^+\)</span> дээрх «жинхэнэ хуваагч нь байх» харьцаа байг. Өөрөөр хэлбэл, <span class="math inline">\(a \mathrel{R} b \iff a \mid b \text{ ба } \frac{b}{a} \neq 1\)</span>. <span class="math inline">\(R \circ R\)</span>-ийг тодорхойл.</p></li>
+<li><p><strong>Транзитив чанар.</strong> <span class="math inline">\(R\)</span> нь <span class="math inline">\(X\)</span> олонлог дээрх харьцаа байг.</p>
+<ol type="a">
+<li><span class="math inline">\(R\)</span> нь транзитив байх зөвхөн тэр үед л <span class="math inline">\(R \circ R \subseteq R\)</span> болохыг харуул.</li>
+<li>Хэрэв <span class="math inline">\(R\)</span> нь рефлексив ба транзитив бол <span class="math inline">\(R \circ R = R\)</span> болохыг харуул. Үүнээс дурын хэсэгчилсэн эрэмбийн харьцааг өөртэй нь давхарлахад өөрөө гардаг болохыг дүгнэ. Энэ нь <span class="math inline">\(\mathbb{R}\)</span> дээрх <span class="math inline">\(\leq\)</span>, дурын олонлогийн бүл дээрх <span class="math inline">\(\subseteq\)</span>, болон <span class="math inline">\(\mathbb{Z}^+\)</span> дээрх <span class="math inline">\(\mid\)</span> харьцаануудын хувьд биелнэ.</li>
+</ol></li>
+<li><p><strong>Бүлэглэх чанар.</strong> <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> рүүх <span class="math inline">\(R\)</span>, <span class="math inline">\(Y\)</span>-ээс <span class="math inline">\(Z\)</span> рүүх <span class="math inline">\(S\)</span>, <span class="math inline">\(Z\)</span>-ээс <span class="math inline">\(W\)</span> рүүх <span class="math inline">\(T\)</span> харьцаанууд өгөгдсөн үед <span class="math inline">\((T \circ S) \circ R = T \circ (S \circ R)\)</span> болохыг батал.</p></li>
+<li><p>RapItUp нь CD түгээдэг бөгөөд рэп хөгжмөөр мэргэшсэн хөгжмийн компани юм. Борлуулдаг цомог бүрийнхээ хувьд RapItUp нь дуу бичлэгийн компани болон цомгийг бүтээсэн уран бүтээлчийн аль алиныг нь бүртгэдэг. <span class="quarto-unresolved-ref">?fig-5-17-д</span> RapItUp-ийн өгөгдлийн сангийн хоёр хүснэгтийг харуулав.</p>
+<div id="fig-5-17" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-5-17-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<table class="caption-top table">
+<caption>Гэрээнүүд</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Цомог</th>
+<th style="text-align: left;">Хөгжмийн компани</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Slim Pickins</td>
+<td style="text-align: left;">Aristotle Records</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Half Full of It</td>
+<td style="text-align: left;">Bald Boy Records</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Can’t Make This</td>
+<td style="text-align: left;">Aristotle Records</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8 Kilometer</td>
+<td style="text-align: left;">Bald Boy Records</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<table class="caption-top table">
+<caption>Төслүүд</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Уран бүтээлч</th>
+<th style="text-align: left;">Цомог</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">MandM</td>
+<td style="text-align: left;">Slim Pickins</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fifty Percent</td>
+<td style="text-align: left;">Half Full of It</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MandM</td>
+<td style="text-align: left;">8 Kilometer</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">M.C. Escher</td>
+<td style="text-align: left;">Can’t Make This</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-5-17-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;7: RapItUp компанийн өгөгдлийн сан
+</figcaption>
+</figure>
+</div>
+<ol type="a">
+<li>M.C. Escher нь Bald Boy Records-той бичлэгийн гэрээтэй юу?</li>
+<li>«Гэрээнүүд» хүснэгтийг «Төслүүд» хүснэгттэй давхарлаж «Бичлэгийн гэрээнүүд» (Record Deals) гэсэн шинэ хүснэгт үүсгэ.</li>
+<li>MandM ямар хөгжмийн компаниудтай бичлэгийн гэрээтэй вэ?</li>
+</ol></li>
+<li><p>CheapTripTics нь үйлчлүүлэгчдэд янз бүрийн аялал жуулчлалын агентлагуудын санал болгож буй багцуудыг харьцуулах боломжийг олгодог вэбэд суурилсан үйлчилгээ юм. Энэ нь санал болгож буй багцууд болон худалдан авсан багцуудын аль алиныг нь өгөгдлийн санд бүртгэдэг. Харгалзах хүснэгтүүдийг <span class="quarto-unresolved-ref">?fig-5-18-д</span> харуулав.</p>
+<div id="fig-5-18" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-5-18-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<table class="caption-top table">
+<caption>Хэлцлүүд</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Багц</th>
+<th style="text-align: left;">Аяллын агентлаг</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Paris Passions</td>
+<td style="text-align: left;">Fly by Night</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rome Ruins</td>
+<td style="text-align: left;">Jump Ship</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">London Laughs</td>
+<td style="text-align: left;">Fly by Night</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">New York Nights</td>
+<td style="text-align: left;">Riding High</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<table class="caption-top table">
+<caption>Худалдан авалтууд</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Аялагч</th>
+<th style="text-align: left;">Багц</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Стив Терри</td>
+<td style="text-align: left;">Paris Passions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Стив Терри</td>
+<td style="text-align: left;">London Laughs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Тони Нистлер</td>
+<td style="text-align: left;">New York Nights</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-5-18-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Зураг&nbsp;8: CheapTripTics-ийн өгөгдлийн сан
+</figcaption>
+</figure>
+</div>
+<ol type="a">
+<li>Тони Нистлер нь Riding High аяллын агентлагтай хэлцэлтэй юу?</li>
+<li>«Хэлцлүүд» хүснэгтийг «Худалдан авалтууд» хүснэгттэй давхарлаж «Худалдан авагч» (Buys From) гэсэн шинэ хүснэгт үүсгэ.</li>
+<li>Стив Терри аль агентлагуудаас аяллын багц худалдан авч байна вэ?</li>
+</ol></li>
+<li><p>SoftJobs нь 5.1-р хэсгийн 19-р дасгалд тайлбарласан программ хангамжийн компани юм. Өгөгдлийн сан дахь хүснэгтүүдээ ашиглан SoftJobs одоо программист бүр аль захиалагчийн төлөө «ажиллаж байгааг» тодорхойлохыг хүсэж байна.</p>
+<ol type="a">
+<li>«Гэрээнүүд» хүснэгтийг «Ажлын хуваарилалт» хүснэгттэй давхарлаж «Төлөө ажилладаг» (Works For) гэсэн шинэ хүснэгт үүсгэ.</li>
+<li>Марта Лэнг аль захиалагчдын төлөө ажиллаж байна вэ?</li>
+</ol></li>
+<li><p>HardSell нь 5.1-р хэсгийн 20-р дасгалд тайлбарласан багаж хэрэгслийн дэлгүүр юм. Өгөгдлийн сан дахь хүснэгтүүдээ ашиглан HardSell одоо нийлүүлэгч бүр аль үйлчлүүлэгч(ид)-д «борлуулдаг» болохыг тодорхойлохыг хүсэж байна.</p>
+<ol type="a">
+<li>«Захиалгууд» хүснэгтийг «Нийлүүлэгчид» хүснэгттэй давхарлаж «Борлуулдаг» (Sells To) гэсэн шинэ хүснэгт үүсгэ.</li>
+<li>Stanley аль үйлчлүүлэгчдэд бараа борлуулдаг вэ?</li>
+</ol></li>
+</ol>
+<p><em>49–54-р дасгалд <span class="math inline">\(\mathbb{R}\)</span> дээр харьцаа өгөгдсөн.</em> <em>(a) Харьцааны графикийг зур.</em> <em>(b) Босоо шулууны шалгуурыг ашиглан харьцаа нь функц мөн эсэхийг тогтоож, хэрэв мөн бол тодорхойлогдох мужийг нь ол.</em> <em>(c) Хэрэв харьцаа нь функц бол утгын мужийн хэвтээ шулууны шалгуурыг ашиглан утгын мужийг нь ол.</em></p>
+<ol start="49" type="1">
+<li><p><span class="math inline">\(x^2 + y = 1\)</span>.</p></li>
+<li><p><span class="math inline">\(x^2 + y = 0\)</span>.</p></li>
+<li><p><span class="math inline">\(x^2 + y^2 = 1\)</span>.</p></li>
+<li><p><span class="math inline">\(x^2 + y^2 = 0\)</span>.</p></li>
+<li><p><span class="math inline">\(x^2 - y^2 = 1\)</span>.</p></li>
+<li><p><span class="math inline">\(x^2 - y^2 = 0\)</span>.</p></li>
+<li><p>Төгсгөлөг тодорхойлогдох муж ба төгсгөлөг кодоментэй харьцааны хувьд босоо шулууны шалгуурын матрицан дүрслэлийн хувилбарыг томьёол.</p></li>
+<li><p>Төгсгөлөг тодорхойлогдох муж ба төгсгөлөг кодоментэй функцийн хувьд утгын мужийн хэвтээ шулууны шалгуурын матрицан дүрслэлийн хувилбарыг томьёол.</p></li>
+</ol>
+<p><em>57–60-р дасгалд <span class="math inline">\(f, g, h\)</span> нь <span class="math inline">\(\mathbb{R}\)</span>-ээс <span class="math inline">\(\mathbb{R}\)</span> рүүх функцүүд байг. 1.3-р хэсгийн 1.16-р тодорхойлолтод өгсөн функцүүд дээрх <span class="math inline">\(+\)</span> ба <span class="math inline">\(\cdot\)</span> үйлдлүүдийн тодорхойлолтыг санаарай.</em></p>
+<ol start="57" type="1">
+<li><ol type="a">
+<li><span class="math inline">\((f + g) \circ h = f \circ h + g \circ h\)</span> болохыг харуул.</li>
+<li>* <span class="math inline">\(f \circ (g + h) \neq f \circ g + f \circ h\)</span> байх жишээ гарга.</li>
+</ol></li>
+<li><ol type="a">
+<li><span class="math inline">\((f \cdot g) \circ h = (f \circ h) \cdot (g \circ h)\)</span> болохыг харуул.</li>
+<li>* <span class="math inline">\(f \circ (g \cdot h) \neq (f \circ g) \cdot (f \circ h)\)</span> байх жишээ гарга.</li>
+</ol></li>
+<li><span class="math inline">\(c \in \mathbb{R}\)</span> байг.
+<ol type="a">
+<li><span class="math inline">\(c(f \circ g) = (cf) \circ g\)</span> болохыг харуул.</li>
+<li>* <span class="math inline">\(f \circ (cg)\)</span> нь (a) хэсэг дэх функцүүдтэй ижил биш байх жишээ гарга.</li>
+</ol></li>
+<li><span class="math inline">\(\mathbb{R}\)</span>-ийн <span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span> хоёр дэд олонлогийн нийлбэрийг <span class="math display">\[A + B = \{c : \text{ямар нэг } a \in A \text{ ба } b \in B \text{ хувьд } c = a + b\}\]</span> гэж тодорхойлъё.
+<ol type="a">
+<li><span class="math inline">\(\text{range}(f + g) \subseteq \text{range}(f) + \text{range}(g)\)</span> болохыг харуул.</li>
+<li>* <span class="math inline">\(\text{range}(f + g) \neq \text{range}(f) + \text{range}(g)\)</span> байх жишээ гарга.</li>
+</ol></li>
+<li><span class="math inline">\(f(x) = x\)</span> эсвэл <span class="math inline">\(f(x) = -x\)</span> функцээс өөр <span class="math inline">\(f \circ f = f\)</span> байх функц байж болох уу?</li>
+<li>Хэрэв <span class="math inline">\(f \circ g = g \circ f\)</span> бол <span class="math inline">\(f = g\)</span> байх ёстой юу?</li>
+</ol>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Ерөнхий <span class="math inline">\(b^x\)</span> зэргийн албан ёсны тодорхойлолтыг Хавсралт A-д өгсөн. Гэвч дээд математикийн өмнөх курсээс олж авсан албан бус ойлголт бидний зорилгод хангалттай.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./5-2.html" class="pagination-link" aria-label="Олонлог дээрх тусгай харьцаанууд">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Олонлог дээрх тусгай харьцаанууд</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./5-4.html" class="pagination-link" aria-label="Тусгай функцүүд">
+        <span class="nav-page-text"><span class="chapter-title">Тусгай функцүүд</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
